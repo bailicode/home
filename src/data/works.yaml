@@ -1,0 +1,747 @@
+site:
+  name: 百里 / bailicode
+  brandCode: BAILI // BAILICODE
+  handle: bailicode
+  role: Cloud-Native & Go Engineer · Indie Maker
+  headline: 用工程的确定性，打磨有趣且趁手的工具
+  subheadline: 聚焦 Kubernetes、Go 与 Linux 底层工程，同时也热衷于打造 5MB 级原生桌面软件、离线优先的效率应用与高审美开源项目。
+  motto: 吾尝终日不食，终夜不寝，以思，无益，不如学也
+  mottoSource: 荀子 · 劝学
+  github: https://github.com/bailicode
+  x: https://x.com/bailicode
+  xHandle: "@bailicode"
+  blog: https://blog.bailicode.com/
+  homepage: https://bailicode.com/
+  issues: https://github.com/bailicode/open/issues
+  location: CN · UTC+8
+  baidu_tongji: 01e4284828c585344d63251a09c8653c
+  terminalHints:
+    - k1s get pods
+    - open baili-desk
+    - neofetch
+    - open lexiloop
+    - grep k8s
+    - theme light
+  capabilities:
+    - label: 云原生与基础设施
+      code: SYS.01
+      level: 95
+      items:
+        - Kubernetes
+        - Docker
+        - Linux
+        - DevOps
+        - 分布式网络
+    - label: Go 与高可靠系统
+      code: SYS.02
+      level: 92
+      items:
+        - Golang
+        - CLI 工具链
+        - MySQL 工程化
+        - 高并发队列
+        - Webhook
+    - label: 跨平台原生桌面
+      code: SYS.03
+      level: 86
+      items:
+        - Wails
+        - Windows Native
+        - Electron
+        - SQLite
+        - AES-256
+    - label: Web 与独立产品
+      code: SYS.04
+      level: 88
+      items:
+        - Vue 3
+        - TypeScript
+        - Vite
+        - Hugo 主题
+        - Vibe Coding
+  about:
+    kicker: SECTION 04 // ABOUT THE MAKER
+    title: 关于百里
+    lead: 用工程的确定性，打磨有趣且趁手的工具。
+    bio:
+      - 你好，我是百里（bailicode），一名长期深耕云原生与 Go 底层工程的开发者，也是热衷把日常痛点做成轻量工具的独立软件制造者。
+      - 过去多年在一线打磨 Kubernetes、Linux 与高可靠后端系统，现在把 70% 精力投入 AI 工程化造物——结合 Agent 工作流、纯 Go / Wails 原生桌面与零依赖 Web 技术，持续交付本地优先、开箱即用的个人工作台与效率软件；另 30% 留给开源项目深度实测与技术写作，沉淀在「百里觅码」技术志。
+    focusSplit:
+      - label: AI 工程化造物
+        pct: 70
+        note: 本地工作台、Agent Skills、单二进制与零依赖工具
+      - label: 开源实测与写作
+        pct: 30
+        note: GitHub 开源项目实测、源码剖析与 255 篇技术志
+    principles:
+      - code: "01"
+        title: 本地优先与零负担
+        desc: 个人数据优先留在用户本机，拒绝无必要的云端绑定与数百 MB 臃肿运行时。
+      - code: "02"
+        title: 工程确定性
+        desc: 用清晰边界、自动化校验与可复现实践交付产品，让工具长期稳定趁手。
+      - code: "03"
+        title: 开源共建与交流
+        desc: 核心作品持续公开源码与工程笔记，欢迎通过 GitHub 与 X 交流切磋。
+
+works:
+  - id: baili-desk
+    name: 百里工作台 (BailiDesk)
+    shortName: 百里工作台
+    category: desktop
+    featured: true
+    widget: baili-work
+    badge: LOCAL WORKBENCH
+    summary: 本地优先开源全能桌面工作台：集成 AI 新闻、GitHub 榜单、TODO 笔记、投研、音乐与系统监控，数据只存本机。
+    description: >-
+      基于 Go + Wails v2 + Vue 3 打造的本地优先跨平台桌面工作台（BailiDesk，支持 Windows / macOS / Linux），将 AI 新闻、GitHub 趋势榜单、层次化 TODO 与习惯打卡、Markdown
+      笔记、股票投研、音乐 / DLNA 投屏、健康提醒与系统资源监控整合于一处。支持按模块独立插拔卸载、Ctrl+K 全局命令面板与跨模块「转笔记 / 转待办」联动，底层采用纯 Go 无 CGO SQLite
+      存储落盘于 ~/.bailidesk/ 并支持一键热备份，全部个人数据仅存本机。
+    highlights:
+      - 10 大可插拔模块 — 覆盖首页仪表盘、AI 新闻、GitHub 6 周期榜单、TODO 与打卡、Markdown 笔记、投资与 A 股投研、健康锁屏提醒、音乐 / DLNA 与系统监控，支持按需卸载
+      - Ctrl+K 全局命令与跨模块联动 — 快捷跳转、建待办与全文检索，AI 资讯与 GitHub 仓库支持一键转笔记或待办
+      - 纯本地零云端架构 — Go + Wails v2 + 纯 Go SQLite（无 CGO），内置 SQLite VACUUM INTO 一键热备份与安全回滚恢复
+      - 跨平台开箱即用 — 提供 Windows / macOS / Linux（AMD64 & ARM64）原生安装包，支持多模型 AI 候选与日出日落主题自动切换
+    notes: 遵循 Apache-2.0 开源协议，已发布 v0.1.0-pre.3 跨平台安装包；产品官网（desk.bailicode.com）与在线使用手册（desk-docs.bailicode.com）含全部模块介绍、快捷键速查与高清实机截图。
+    cover: ./covers/baili-desk.svg
+    screenshot: ./covers/baili-work.webp
+    url: https://desk.bailicode.com/
+    github: https://github.com/bailicode/baili-desk
+    githubRepo: bailicode/baili-desk
+    download: https://github.com/bailicode/baili-desk/releases
+    stack:
+      - Go
+      - Wails
+      - Vue 3
+      - SQLite
+    tags:
+      - 桌面工作台
+      - 本地优先
+      - Wails
+      - 效率
+
+  - id: bailicode-skill
+    name: bailicode-skill 百里开发技能套件
+    shortName: bailicode-skill
+    category: cloud-native
+    featured: true
+    widget: bailicode-skill
+    badge: 8 AI SKILLS
+    summary: 面向全流程开发的 8 命令 AI 编程技能套件，纯 Markdown 零依赖，覆盖立项、二开摸底与过夜连跑。
+    description: >-
+      将需求逐题拷问、老项目架构摸底、中途安全插单、纵向切片执行、过夜无人值守连跑与修 Bug 固护栏收口为 8 个好记的 baili-* 短命令。所有项目档案统一沉淀在本地 .baili/ 四文件并无侵入挂载到 CLAUDE.md /
+      AGENTS.md，内置零依赖跨平台 CLI 支持 23+ 主流 AI 编程工具一键安装。
+    highlights:
+      - 8 命令全周期闭环 — /baili 总控导航，覆盖 init 立项拷问、scan 二开摸底、add 安全插单、do 单步验收、dodo 过夜连跑、fix 固护栏与 done 收尾
+      - 纯 Markdown 零运行依赖 — 100% 自包含技能文件，不绑定语言与技术栈，支持中/英/日三语手册
+      - 两档自适应护栏 — 按项目体量切换 light / strict 门禁，坚持 Review Proof 实测验收与踩坑固化永久护栏
+      - 23+ 平台一键安装 — 内置零依赖 Node.js CLI 支持多技能安装、子集选择、安全卸载与规范自动校验
+    notes: 所有技能均通过自动化规范门禁校验（每份 SKILL.md <= 100 行、零断链）；支持 npx 与内置 CLI 两种安装方式。
+    cover: ./covers/bailicode-skill.svg
+    screenshot: ./covers/bailicode-skill.jpg
+    github: https://github.com/bailicode/baili-skills
+    githubRepo: bailicode/baili-skills
+    stack:
+      - Agent Skills
+      - Markdown
+      - Node.js
+      - CLI
+    tags:
+      - AI编程
+      - Agent Skills
+      - 工作流
+      - CLI
+
+  - id: k1s
+    name: k1s
+    shortName: k1s
+    category: cloud-native
+    featured: true
+    widget: k1s
+    badge: 28 K8S OPS
+    summary: 面向 Kubernetes 管理的快捷命令行工具，大幅缩减 kubectl 指令长度。
+    description: 专为高频操作 Kubernetes 集群打造的 Go 命令行效率工具。对冗长的 kubectl 常用命令进行语义抽象与快捷映射，支持 28 种 K8s 核心资源操作，让日常排障与发布快人一步。
+    highlights:
+      - 覆盖 28 种常用 Kubernetes 资源（Pod / Deploy / Svc / Ingress / Node 等）
+      - 显著缩减 kubectl 敲击长度，支持命名空间快速切换与高频组合参数
+      - 单一静态二进制交付，零外部运行时依赖，开箱即用
+    cover: ./covers/k1s.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260622172548.png
+    github: https://github.com/yezihack/k1s
+    githubRepo: yezihack/k1s
+    stack:
+      - Go
+      - Kubernetes
+      - CLI
+    tags:
+      - k8s
+      - kubectl
+      - DevOps
+      - CLI
+
+  - id: wincleaner
+    name: WinCleaner
+    shortName: WinCleaner
+    category: desktop
+    featured: true
+    widget: wincleaner
+    badge: 5MB NATIVE
+    summary: Windows 系统垃圾清理与优化工具，轻量高效，仅 5M 大小。
+    description: 面向 Windows 的轻量级系统清理、内存释放与硬件实时监控桌面工具。单文件体积极致压缩至约 5MB，无广告、无后台驻留捆绑。
+    highlights:
+      - 系统概览 — CPU、内存、磁盘使用率仪表盘，独显/核显自动识别
+      - 垃圾清理 — 扫描 7 类系统垃圾（临时文件、更新缓存、缩略图、日志、浏览器缓存等），支持文件明细与清理历史图表
+      - 内存优化 — 一键收缩进程工作集释放物理内存，提供每日/月度趋势与优化前后对比
+      - 进程管理 — 按 CPU/内存实时排序、快速过滤并一键结束异常进程
+      - 流量与磁盘监控 — 实时网速、上传下载占比饼图、分区空间对比与大文件扫描
+    cover: ./covers/wincleaner.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260624195050.png
+    github: https://github.com/yezihack/WinCleaner
+    githubRepo: yezihack/WinCleaner
+    stack:
+      - Windows
+      - Go
+      - Desktop
+      - System
+    tags:
+      - Windows
+      - 系统优化
+      - 性能监控
+
+  - id: lexiloop
+    name: 词环 lexiloop
+    shortName: 词环 lexiloop
+    category: web-tools
+    featured: true
+    widget: lexiloop
+    badge: OFFLINE-FIRST
+    summary: 循环背单词，轻盈不打扰。免费、无广、离线可用的 Web + 桌面双端英语记忆工具。
+    description: 一款免费、无广告、轻量且离线可用的英语单词循环记忆工具（联网即可播放仿真人语音）。提供 Web 与桌面双端体验，无需注册、无需强制联网，学习数据全部安全存储在本地。
+    highlights:
+      - 离线优先架构 — 首次加载后完全离线可用，数据本地持久化，隐私零上传
+      - 循环记忆节律 — 专为专注背词设计的极简界面，轻盈无打扰
+      - Web + 桌面双端 — 在线即开即用，同时提供桌面客户端安装包
+    notes: 在线版本接入了有道发音，支持美式英语与英式英语即时切换。
+    cover: ./covers/lexiloop.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260605101209.png
+    url: https://lexiloop.bailicode.com/
+    github: https://github.com/yezihack/lexiloop
+    githubRepo: yezihack/lexiloop
+    download: https://github.com/yezihack/lexiloop/releases
+    stack:
+      - TypeScript
+      - Offline-First
+      - Web + Desktop
+    tags:
+      - 背单词
+      - 英语工具
+      - 效率
+
+  - id: picslim
+    name: 桌面批量处理图片 (picslim)
+    shortName: picslim
+    category: desktop
+    featured: true
+    widget: picslim
+    badge: WAILS CROSS-OS
+    summary: 基于 Wails 构建的跨平台桌面批量图片压缩工具，支持并排预览与收益守护。
+    description: 一款基于 Wails（Go + 现代 Web UI）打造的跨平台桌面图片批量压缩工具，原生支持 Windows、Linux 和 macOS，全面兼容 AMD64 与 ARM64 架构。
+    highlights:
+      - 多格式与智能压缩 — 支持 JPEG / PNG / WebP，内置「收益守护」机制（压缩后体积变大时自动保留原图）
+      - 三档压缩预设 — 提供高画质、均衡、高压缩三种工程预设，兼顾体积与清晰度
+      - 递归批量与任务控制 — 支持递归扫描目录，实时进度、ETA 计算，随时暂停/继续/取消
+      - 并排对比与报告导出 — 压缩前后实时对比大小差异，一键导出 Excel 兼容 CSV 统计报告
+    cover: ./covers/picslim.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260624201114.png
+    github: https://github.com/yezihack/picslim
+    githubRepo: yezihack/picslim
+    stack:
+      - Wails
+      - Go
+      - Image
+      - Cross-Platform
+    tags:
+      - 图片
+      - 批量处理
+      - 桌面端
+      - Wails
+
+  - id: lan-beam
+    name: LanBeam 局域网快传
+    shortName: LanBeam 局域网快传
+    category: desktop
+    badge: ZERO-CGO LAN
+    summary: 极轻桌面端、零 CGO、纯局域网离线双向收发工具，扫码即传文字、截图、大文件与整目录。
+    description: >-
+      基于 Go + 系统 WebView 打造的极轻跨平台局域网快传工具（单二进制约 6.2–7.2 MiB，零 CGO），支持 Windows / macOS / Linux。双击启动即展示高清二维码，同一局域网内的手机或电脑扫码免装客户端即可互传文字、截图、大文件与整目录，全程不经过公网云端。
+    highlights:
+      - 双向流式传输 — 支持文字/代码、Ctrl+V 截图秒发、大文件 256KB 缓冲流式上传、HTTP Range 断点续传与目录流式 ZIP 打包
+      - 双模式安全隔离 — 宿主机 /api/host/* 仅限 127.0.0.1 + 32 字节 hostToken，远端设备可设 PIN 且默认禁止物理删除磁盘文件
+      - 内置多类型预览 — 支持图片灯箱、音视频流式播放、PDF 内嵌与 512KB 代码预览，危险活跃类型自动降级纯文本 + CSP
+      - 真·便携与托盘释放 — 复用系统 WebView2，关窗缩回托盘销毁子进程，支持便携目录模式与 10 分钟空闲自动暂停共享
+    notes: 遵循 MIT 开源协议，已发布 v0.1.0-pre.1 预发布版，提供 Windows / macOS / Linux（x64 & arm64）共 14 个安装包与便携包。
+    cover: ./covers/lan-beam.svg
+    screenshot: https://cdn.jsdelivr.net/gh/bailicode/lan-beam@main/assets/readme/showcase.png
+    github: https://github.com/bailicode/lan-beam
+    githubRepo: bailicode/lan-beam
+    download: https://github.com/bailicode/lan-beam/releases
+    stack:
+      - Go
+      - WebView2
+      - LAN
+      - Cross-Platform
+    tags:
+      - 局域网传输
+      - 离线
+      - 桌面端
+      - Go
+
+  - id: baili-logo-skill
+    name: baili-logo-skill 矢量 LOGO 设计技能
+    shortName: baili-logo-skill
+    category: cloud-native
+    badge: 141 MARKS SKILL
+    summary: 遵循七大设计原则与 160×160 数学网格的原创矢量 LOGO 设计 Agent Skill，一键打包 25 份离线资产。
+    description: >-
+      将专业品牌工作室方法论沉淀为零依赖 Agent Skill：开工前先查事实并逐题澄清隐性假设，基于 141 典范灵感库定方向，严格按 160×160 数学网格构造原创几何 SVG，确保 16px 尺度与 1-Bit 单色无损退化，并交付可一键打包 25 份 SVG/PNG/ICO/README 资产的离线交互画廊。
+    highlights:
+      - 141 典范灵感画廊 — 内置经典标志解构参考库，拒绝放大镜、</> 与紫粉星芒等 AI 模板脸
+      - 160×160 数学网格 — 纯原生几何路径绘制，通过 16px 托盘、曜黑图标、浅色纸感与 1-Bit 纯黑白全场景验证
+      - 25 份资产一键打包 — 离线交互提案页直接导出多尺寸 PNG、多分辨率 favicon.ico / appicon.ico 与暗亮 README 横幅
+      - 跨 Agent 一键安装 — 支持 npx -y skills add bailicode/baili-logo-skill 快速装配至主流 AI 编程工具
+    notes: 遵循 MIT 开源协议，本站「榫卯归心」LOGO 即由本 Skill 设计交付；在线作品展馆与 141 灵感画廊可直接体验。
+    cover: ./covers/baili-logo-skill.svg
+    screenshot: https://cdn.jsdelivr.net/gh/bailicode/baili-logo-skill@main/assets/readme/hero-zh.svg
+    url: https://logo.bailicode.com/
+    github: https://github.com/bailicode/baili-logo-skill
+    githubRepo: bailicode/baili-logo-skill
+    stack:
+      - Agent Skills
+      - SVG
+      - Design System
+      - HTML
+    tags:
+      - LOGO设计
+      - Agent Skills
+      - SVG
+      - 品牌
+
+  - id: hub
+    name: 百里觅码 · 开源仓库全览 (Hub)
+    shortName: 开源仓库全览 Hub
+    category: web-tools
+    badge: 142 OSS INDEX
+    summary: 按期号倒序整理的 GitHub 宝藏开源项目索引站，中文一句话直出核心用途，支持 8 大分类与多标签 AND/OR 过滤。
+    description: >-
+      将每期精选开源项目沉淀为纯静态倒序索引站，已收录 142 个高质量 GitHub 仓库并横跨 Agent、系统网络、开发工具、影音设计、大模型与安全等 8 大领域。所有元数据预构建为静态快照托管，访客端零 GitHub API 限流，并由 GitHub Actions 每周自动刷新全站 Star 数据。
+    highlights:
+      - 期号严格倒序 — 最新一期永远置顶，卡片直出中文一句话定位、owner/repo、主语言、Star 数与开源协议
+      - 多维组合检索 — 支持 8 大领域、多标签 AND/OR 交并集、编程语言筛选、/ 快捷键全文搜索与 #期号 精确跳转
+      - 双视图与双主题 — 一键切换卡片网格 / 高密度清单视图，筛选状态同步写入 URL 便于直接分享
+      - 纯静态零限流 — 离线静态快照托管 + 每周自动化刷新 Star 数，访问极速稳定
+    notes: 遵循 GPL-3.0 开源协议，双端托管于 hub.bailicode.com 与 GitHub Pages。
+    cover: ./covers/hub.svg
+    screenshot: https://cdn.jsdelivr.net/gh/bailicode/hub@main/assets/readme/preview-dark.png
+    url: https://hub.bailicode.com/
+    github: https://github.com/bailicode/hub
+    githubRepo: bailicode/hub
+    stack:
+      - TypeScript
+      - Vite
+      - Static
+      - GitHub Actions
+    tags:
+      - github
+      - 导航
+      - 开源策展
+      - 索引
+
+  - id: baili-play
+    name: 百里游乐厅 · BAILI PLAY
+    shortName: 百里游乐厅
+    category: web-tools
+    badge: ZERO-DEP ARCADE
+    summary: 社区共建的纯前端复古街机厅，收录零依赖单文件 HTML5 小游戏，离线打开即玩且支持 PR 自动校验收录。
+    description: >-
+      基于纯原生 HTML/CSS/JavaScript 打造的复古街机风格小游戏合集站（BAILI PLAY），零外部框架依赖，既可在线畅玩，也能直接本地离线打开运行。目前已收录涵盖 3D WebGL 沙盒、Canvas 2D
+      生存射击、塔防、解谜、打字指法训练与 A* 寻路可视化等单文件机台。依托 scan.js 元数据扫描与 GitHub Actions 自动化工作流，社区贡献者只需提交单个 HTML 文件即可自动完成合规校验、清单重建与上线部署。
+    highlights:
+      - 单文件零依赖 — 每款游戏内联为单个 HTML（≤2MB），无需后端或构建产物，在线离线均可即开即玩
+      - 复古街机控制台 — 支持分类与玩法标签快筛、全文搜索、投币随机抽机台、图鉴解锁进度、键盘方向键导航与深浅主题切换
+      - 多元机台矩阵 — 涵盖手写 WebGL 3D 方块沙盒、末日列车生存射击、光学混色塔防、麦克风体感走钢丝、打字指法训练与 A* 寻路可视化
+      - PR 自动化收录管线 — 提交 PR 时由 GitHub Actions 运行 scan.js --check 严格校验，合并后自动重建 files-data.js 并部署上线
+    notes: 所有资源采用相对路径与内联 SVG 封面，双击 index.html 即可本地离线运行；支持按目录自动扩展分类。
+    cover: ./covers/baili-play.svg
+    screenshot: https://cdn.jsdelivr.net/gh/bailicode/play@main/assets/logo/readme-banner-dark.svg
+    url: https://play.bailicode.com/
+    github: https://github.com/bailicode/play
+    githubRepo: bailicode/play
+    stack:
+      - HTML5
+      - Vanilla JS
+      - Canvas / WebGL
+      - GitHub Actions
+    tags:
+      - 小游戏
+      - 复古街机
+      - 单文件
+      - 零依赖
+
+  - id: hugo-theme-songke
+    name: 宋刻 SongKe 博客主题
+    shortName: 宋刻 SongKe 主题
+    category: writing
+    badge: HUGO THEME
+    summary: 格物致知，器以载道。面向技术写作的东方宋式美学 Hugo 主题，素笺/松烟双境，标准版零 Sass 依赖。
+    description: >-
+      面向技术博主与开源社区的东方宋式美学 Hugo 主题，以极简长文与代码阅读体验为骨、宋刻本秩序留白为韵。兼容 Hugo 标准版 v0.114.0+（零 Sass / 零 Extended 依赖）与纯原生 ES JavaScript，内置素笺/松烟双境、双境 Chroma 代码高亮与按需 Mermaid / KaTeX。
+    highlights:
+      - 素笺 / 松烟双境 — 温润宣纸浅色（#F6F3EC）与炭黑夜读（#171817），汝窑天青交互色与朱砂方印，内联脚本防首屏闪白
+      - 宋刻书目首页 — 子母栏双细线题记、置顶头条宋式双层衬框、全量领域快筛与表格数字日期轴文录流
+      - 精校技术长文阅读 — 桌面 740px + 220px 右侧吸顶目录、顶部 2px 阅读进度丝线、双境代码高亮与行内图宋式灯箱
+      - 零浪费按需加载 — 仅含 Mermaid 或数学公式的文章才加载对应渲染库，思源宋体支持 cdn / self / system 一键切换
+    notes: 遵循 MIT 开源协议，已发布 v0.2.0-beta 版本；支持标准版 Hugo 零外部构建依赖直接编译。
+    cover: ./covers/hugo-theme-songke.svg
+    screenshot: https://cdn.jsdelivr.net/gh/bailicode/hugo-theme-songke@main/.github/assets/readme-banner-dark.png
+    url: https://bailicode.github.io/hugo-theme-songke/
+    github: https://github.com/bailicode/hugo-theme-songke
+    githubRepo: bailicode/hugo-theme-songke
+    download: https://github.com/bailicode/hugo-theme-songke/releases
+    stack:
+      - Hugo
+      - CSS
+      - JavaScript
+      - Typography
+    tags:
+      - Hugo
+      - 博客主题
+      - 宋式美学
+      - 写作
+
+  - id: blog
+    name: 百里觅码技术博客
+    shortName: 百里觅码博客
+    category: writing
+    badge: TECH BLOG
+    summary: 聚焦 Kubernetes、Go、Linux 与 AI 工程实战的长期技术志，累计沉淀 255 篇文录与 63 个领域。
+    description: >-
+      百里觅码（blog.bailicode.com）是百里自 2020 年起持续维护的技术思考与工程实践阵地，搭载自研宋刻 Hugo 主题，持续输出 Kubernetes 原理排障、Go 源码剖析、Linux
+      运维、Docker、MySQL 与 AI 工程落地实战指南。
+    highlights:
+      - 255 篇长期技术沉淀 — 覆盖 Linux、Kubernetes、Go、AI、Docker、MySQL、设计模式与云运维笔记等 63 个领域
+      - 源码与实战并重 — 坚持可复现的工程化写作风格，涵盖底层协议、源码剖析与生产排障
+      - 宋刻主题驱动 — 基于自研东方宋式美学 Hugo 主题构建，支持 ⌘K 检索、双境阅读与编年归档
+    cover: ./covers/blog.svg
+    url: https://blog.bailicode.com/
+    stack:
+      - Hugo
+      - SongKe
+      - Kubernetes
+      - Go
+    tags:
+      - blog
+      - k8s
+      - go
+      - ai
+
+  - id: voxel-craft
+    name: 方块世界 voxel-craft
+    shortName: 方块世界 3D
+    category: web-tools
+    badge: RAW WEBGL 3D
+    summary: 纯手写 WebGL 的 3D 体素沙盒（零游戏引擎），含 8 维度、84 方块、3 Boss、AI 玩家与云端存档。
+    description: >-
+      不依赖 Three.js / Babylon 等任何 3D 引擎，从顶点缓冲、着色器、区块网格到光影后处理全部原生手写的 WebGL 3D 体素沙盒。生产包 gzip 仅约 126 kB，贴图全程序化生成，支持创造/生存/旁观三模式、8 维度传送门、会自主盖房的 AI 玩家与 Cloudflare D1 云端存档。
+    highlights:
+      - 纯手写原生 WebGL — 零 Three.js / Babylon 依赖，支持 WebGL 2 / WebGL 1 自动降级，生产构建 gzip 仅约 126 kB
+      - 8 维度与 3 只 Boss — 主世界、熔火深渊、虚空群岛等 8 维度，84 种方块、87 种物品、16 种生物与末影龙/凋灵/远古守卫
+      - AI 玩家与双端可玩 — 内置自主探索建造的 AI 玩家，支持桌面键鼠锁定视角与移动端触屏操控
+      - 云端 + 离线双存档 — Cloudflare Pages 完整版支持 D1 云端存档，GitHub Pages 纯静态版支持本地存档离线游玩
+    notes: Vue 3 仅用于 UI 覆盖层且为唯一运行时依赖；所有体素贴图纯程序化生成，打开浏览器即可直接游玩。
+    cover: ./covers/voxel-craft.svg
+    url: https://voxel-craft-516.pages.dev/
+    github: https://github.com/bailicode/voxel-craft
+    githubRepo: bailicode/voxel-craft
+    stack:
+      - WebGL
+      - Vue 3
+      - Vite
+      - Cloudflare D1
+    tags:
+      - 3D沙盒
+      - WebGL
+      - 小游戏
+      - 零引擎
+
+  - id: iron-ashes-train
+    name: 铁轨灰烬：末日列车
+    shortName: 铁轨灰烬列车
+    category: web-tools
+    badge: 432KB HTML5
+    summary: 单文件 432KB 的纯原生末日生存列车游戏，零依赖离线即玩，含 12 地貌曲直铁轨与护主小队 AI。
+    description: >-
+      基于原生 Canvas 2D 与 Web Audio API 构建的柴油朋克末日列车生存射击游戏，通过单文件构建管线将 7 个核心模块内联为 432KB 零外部依赖 HTML。玩家需烧煤驱动 4-8 节铰接列车穿越 20km
+      曲直铁道与 12 种地貌，下矿挑战递进 Boss、搜刮大城解锁 8 种武器并在装甲工坊打造无敌车厢与护主雇佣兵小队。
+    highlights:
+      - 单文件零依赖 — 7 模块内联为 432KB 纯 HTML，无外部字体/贴图/音频，Web Audio 实时合成音效
+      - C¹ 曲直铁轨与 12 地貌 — 分段样条拼出直道/缓弯/急弯/盘山弧，车厢按弧长真实铰接，配 0.5x 离屏动态光照
+      - 装甲工坊与护主 AI — 6 阶装甲升至无敌纳米钢甲、4 种加挂车厢，雇佣兵 360° 巡逻且遇险前出持盾挡弹
+      - 完整生存循环 — 1-6 阶矿洞 Boss 与 16,500 血终极尸皇、速度自适应矿洞/大城弹窗、20km 全图/局部双模雷达与触屏适配
+    notes: 收录于 BAILI PLAY（bailicode/play）纯前端单文件合集站，通过 scan.js 15 项严格校验（0 错 0 警），桌面键鼠与手机触屏均可直接试玩。
+    cover: ./covers/iron-ashes-train.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/iron-ashes-express-mockup-132c3ba5.png
+    url: https://play.bailicode.com/games/iron-ashes-train.html
+    github: https://github.com/bailicode/play
+    githubRepo: bailicode/play
+    stack:
+      - HTML5
+      - Canvas 2D
+      - Web Audio
+      - JavaScript
+    tags:
+      - 小游戏
+      - Canvas
+      - 零依赖
+      - 单文件
+
+  - id: yearweave
+    name: YearWeave 年织博客主题
+    shortName: YearWeave 主题
+    category: writing
+    badge: HUGO THEME
+    summary: 面向多年跨度技术归档的三栏极简 Hugo 主题，内置年度热力图、本地全文搜索与子路径兼容，零外链 CDN。
+    description: >-
+      YearWeave（年织）是一款遵循 GNU GPL-3.0 协议的极简编辑部风格 Hugo 主题，专为百篇级长期技术笔记设计。将首页 5×2 固定 10 篇分页展厅与 /posts/ 按年折叠编年归档分离，内置 53
+      周年度热力图、本地 Fuse.js 全文搜索、3D 标签球与 KaTeX 数学公式，标准版 Hugo 即可零警告编译且兼容 GitHub Pages 子路径部署。
+    highlights:
+      - 双视图归档 — 首页固定每页 10 篇 5×2 均衡展厅，/posts/ 按年折叠并带 53 周写作热力图与跨页年份跳转
+      - 三栏吸顶版式 — 300px 左栏 + 940px 阅读区 + 260px 场景化右轨（年份/分类/标签/实时目录 TOC），390px 手机端配目录抽屉
+      - 全本地零外链 — 字体、KaTeX 公式、17 种社交 SVG 与 Ctrl+K 本地 Fuse.js 搜索全部本地打包，零外部 CDN 依赖
+      - 工程化子路径兼容 — 无 <base href> 适配 GitHub Pages 子路径，内置 L1–L3 Playwright 自动化回归门禁
+    notes: 已上线 GitHub Pages 演示站并向官方 Hugo Themes 仓库提交收录 PR（#876），遵循 GNU GPL-3.0 协议。
+    cover: ./covers/yearweave.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets@master/b/yearweave-mockup-118512f0.png
+    url: https://yezihack.github.io/hugo-theme-yearweave/
+    github: https://github.com/yezihack/hugo-theme-yearweave
+    githubRepo: yezihack/hugo-theme-yearweave
+    stack:
+      - Hugo
+      - JavaScript
+      - CSS
+      - Playwright
+    tags:
+      - Hugo
+      - 博客主题
+      - 归档
+      - 极简
+
+  - id: k8snet-checker
+    name: k8snet Checker
+    shortName: k8snet Checker
+    category: cloud-native
+    badge: DISTRIBUTED NET
+    summary: K8snet-checker 是一款 Kubernetes 分布式网络连通性监控与诊断工具。
+    description: 专为生产环境设计的 Kubernetes 分布式网络探测工具，持续检测集群节点与 Pod 之间的跨网段连通性、抖动与异常断链，帮助定位复杂的 CNI 与网络策略问题。
+    highlights:
+      - 分布式网格探测 — 自动发现集群节点并持续验证全联通性
+      - 低开销 Go 实现 — 适合常驻生产集群辅助网络排障
+    cover: ./covers/k8snet-checker.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260618174445.png
+    github: https://github.com/yezihack/k8snet-checker
+    githubRepo: yezihack/k8snet-checker
+    stack:
+      - Go
+      - Kubernetes
+      - Network
+    tags:
+      - k8s
+      - devops
+      - network
+
+  - id: go-mygen
+    name: go-mygen
+    shortName: go-mygen
+    category: cloud-native
+    badge: CODEGEN CLI
+    summary: 自动从 MySQL 表结构生成 Go 实体、CRUD 代码与 Markdown 数据字典文档。
+    description: 面向 Go 后端开发者的数据库代码与文档生成利器。在命令行中输入一条简单命令即可连接 MySQL 元数据，一键输出规范的 Struct 实体、CRUD 模板及可读性极佳的 Markdown 表文档。
+    highlights:
+      - 直读 MySQL Schema，自动映射 Go 数据类型与 Tag
+      - 同步生成基础 CRUD 代码与 Markdown 数据字典文档，告别手工抄表
+    cover: ./covers/go-mygen.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260622172339.png
+    github: https://github.com/yezihack/go-mygen
+    githubRepo: yezihack/go-mygen
+    stack:
+      - Go
+      - MySQL
+      - Codegen
+    tags:
+      - go
+      - mysql
+      - 代码生成
+
+  - id: github-webhook
+    name: Github Webhook
+    shortName: Github Webhook
+    category: cloud-native
+    badge: 100% HTTP 200
+    summary: 一条命令搞定 GitHub Webhook 自动构建，内置任务队列保证 100% 迅速响应 200。
+    description: 轻量极简的 GitHub Webhook 自动部署与构建服务。监听 git push 等事件自动触发自定义构建脚本，内置异步队列解耦执行耗时任务，确保 Webhook 回调毫秒级返回 200 不超时。
+    highlights:
+      - 一条命令启动，无需繁琐 CI 平台与冗长配置
+      - 内置任务队列异步执行脚本，100% 稳定返回 HTTP 200
+    cover: ./covers/github-webhook.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260622172902.png
+    github: https://github.com/yezihack/github-webhook
+    githubRepo: yezihack/github-webhook
+    stack:
+      - Go
+      - Webhook
+      - CI/CD
+    tags:
+      - webhook
+      - github
+      - 自动化
+
+  - id: margin-of-safety
+    name: 安全边际投资组合管理工具
+    shortName: 安全边际投资组合
+    category: desktop
+    badge: AES-256 LOCAL
+    summary: 基于格雷厄姆「安全边际」理念的加密资产配置与再平衡管理工具。
+    description: 将本杰明·格雷厄姆的「安全边际」与纪律化再平衡理念工程化落地，帮助你管理多来源基金与资产配置，在市场波动中保持理性决策，全链路本地加密守护财务隐私。
+    highlights:
+      - 资产管理 — 自动识别基金类型，支持多账户与多来源资产统一汇总
+      - 智能再平衡 — 自动计算各类资产配置偏差，输出清晰调仓建议
+      - 历史追踪 — 完整记录每次再平衡快照与可视化趋势分析
+      - 隐私加密 — AES-256 本地加密保护资产金额，支持可配置超时自动锁屏
+    cover: ./covers/margin-of-safety.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260624202826.png
+    github: https://github.com/yezihack/margin-of-safety
+    githubRepo: yezihack/margin-of-safety
+    stack:
+      - Desktop
+      - AES-256
+      - Finance
+    tags:
+      - 投资
+      - 安全边际
+      - 隐私加密
+
+  - id: muse-player
+    name: 桌面音乐播放器 (Muse-Player)
+    shortName: Muse-Player
+    category: desktop
+    badge: AUDIO VIZ
+    summary: 基于 Electron + SQLite 的纯本地离线桌面音乐播放器，内置三种实时音频可视化。
+    description: 回归纯粹的本地离线听歌体验。支持导入多个本地音乐目录，内置 SQLite 持久化记录听歌足迹与收藏，并搭载频谱、波形、径向三种丝滑实时音频可视化引擎。
+    highlights:
+      - 全格式本地播放 — 支持 MP3、WAV、OGG、FLAC、M4A、AAC
+      - 三种音频可视化 — 频谱、波形、径向律动自由切换
+      - SQLite 持久化 — 本地记录播放历史、收藏与个人听歌统计
+      - 多目录管理 — 灵活挂载和管理多个本地音乐文件夹
+    cover: ./covers/muse-player.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260624205112.png
+    github: https://github.com/yezihack/Muse-Player
+    githubRepo: yezihack/Muse-Player
+    stack:
+      - Electron
+      - SQLite
+      - WebAudio
+    tags:
+      - 音乐
+      - 音频可视化
+      - 桌面端
+
+  - id: linkpick
+    name: 拾链 LinkPick
+    shortName: 拾链 LinkPick
+    category: web-tools
+    badge: LIVE WEB
+    summary: 简洁优雅的个人网站书签收藏、分类检索与点击统计导航管理工具。
+    description: 为高频上网与知识整理打造的个人书签导航系统。管理员在后台轻松维护分类与站点书签，访客无需登录即可在首页按分类浏览、即时搜索、收藏常用链接，并沉淀真实点击统计数据。
+    highlights:
+      - 前后台分离体验 — 后台集中编排书签，前台免登录零阻力检索
+      - 即时搜索与点击统计 — 快速定位高频工具并追踪访问热度
+    cover: ./covers/linkpick.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260605153236.png
+    url: https://nav.bailicode.com/
+    stack:
+      - Web
+      - Full-Stack
+      - Bookmark
+    tags:
+      - 导航网
+      - 书签
+      - 工具
+
+  - id: zipic
+    name: Zipic
+    shortName: Zipic
+    category: web-tools
+    badge: SINGLE BINARY
+    summary: 快速高效的在线图片批量压缩工具，支持一键 ZIP 打包下载，单二进制部署。
+    description: 开箱即用的在线批量图片压缩服务。拖拽图片即可高速压缩并支持打包为 ZIP 批量下载；服务端以单一二进制文件分发，极易私有化部署。
+    highlights:
+      - 在线批量压缩 + 一键 ZIP 打包下载
+      - 单二进制安装部署，资源占用极低
+    cover: ./covers/zipic.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260615152615.png
+    url: https://zipic.bailicode.com/
+    stack:
+      - Go
+      - Web
+      - Image
+    tags:
+      - 图片
+      - 压缩
+      - 在线工具
+
+  - id: kong-htop
+    name: kong-htop 博客主题
+    shortName: kong-htop 主题
+    category: writing
+    badge: HUGO THEME
+    summary: 现代毛玻璃美学 Hugo 博客主题，兼顾极简阅读体验与细腻 GPU 动效。
+    description: 一款采用毛玻璃视觉（Glassmorphism）与深度暗黑适配的现代 Hugo 主题，内置本地 JSON 全文检索、时间线归档、KaTeX 数学公式、随机漫游与代码一键复制增强。
+    highlights:
+      - 毛玻璃美学与深度暗黑模式自动适配，桌面/平板/移动端全响应式
+      - 内置 JSON 极速本地搜索、动态标签云、年度时间线与随机文章发现
+      - 支持 KaTeX 数学公式、代码块行号与一键复制，GPU 加速丝滑动效
+    cover: ./covers/kong-htop.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260624205609.png
+    github: https://github.com/yezihack/kong-htop
+    githubRepo: yezihack/kong-htop
+    stack:
+      - Hugo
+      - CSS
+      - Glassmorphism
+    tags:
+      - Hugo
+      - 博客主题
+      - 毛玻璃
+
+  - id: algo-notes
+    name: 学习算法笔记
+    shortName: Go 算法笔记
+    category: writing
+    badge: GO ALGO
+    summary: 使用 Go 语言从零实现数据结构与算法的系统化入门学习笔记。
+    description: 基于王卓老师《数据结构与算法》课程整理而成的 Go 语言实战笔记，由浅入深拆解经典数据结构与算法思想，代码规范清晰，适合复习内功与初学者系统入门。
+    highlights:
+      - 全部核心数据结构与算法均以惯用 Go 代码完整实现
+      - 循序渐进、图文与注释并重，夯实计算机基础
+    cover: ./covers/algo-notes.svg
+    screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260622175335.png
+    github: https://github.com/yezihack/algo
+    githubRepo: yezihack/algo
+    stack:
+      - Go
+      - Algorithms
+      - Notes
+    tags:
+      - 算法
+      - leetcode
+      - 笔记
+      - go

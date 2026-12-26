@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="安全边际投资组合管理工具">
+  <defs>
+    <linearGradient id="bg-dark-margin-of-safety" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14171e" />
+      <stop offset="100%" stop-color="#0d0f14" />
+    </linearGradient>
+    <pattern id="dot-dark-margin-of-safety" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.1" fill="rgba(255,255,255,0.05)" />
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg-dark-margin-of-safety)" />
+  <rect width="640" height="400" fill="url(#dot-dark-margin-of-safety)" />
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 320 96 L 404 126 V 192 C 404 242 364 276 320 292 C 276 276 236 242 236 192 V 126 Z" fill="#1a1e27" stroke="#efede6" stroke-width="2.2" />
+    <line x1="252" y1="186" x2="388" y2="186" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4" />
+    <rect x="272" y="168" width="20" height="62" rx="3" fill="#11141b" stroke="#8e94a0" stroke-width="1.6" />
+    <rect x="310" y="148" width="20" height="82" rx="3" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="1.8" />
+    <rect x="348" y="176" width="20" height="54" rx="3" fill="#11141b" stroke="#8e94a0" stroke-width="1.6" />
+    <circle cx="320" cy="248" r="6" fill="#efede6" />
+    <line x1="320" y1="254" x2="320" y2="266" stroke="#efede6" stroke-width="2.4" />
+  </g>
+  <line x1="240" y1="336" x2="400" y2="336" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+  <text x="320" y="360" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="2.2" fill="#efede6" opacity="0.52">19 // MARGIN OF SAFETY</text>
+</svg>
