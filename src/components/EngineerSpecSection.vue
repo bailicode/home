@@ -44,7 +44,9 @@ const LANG_COLORS = ['var(--accent)', 'var(--info)', 'var(--live)', 'var(--warn)
               <span class="status-led" aria-hidden="true" />
               <span>GITHUB TELEMETRY // @{{ site.handle }}</span>
             </div>
-            <span class="oss-state">{{ telemetry.status === 'live' ? 'SYNCED' : 'STATIC CACHE' }}</span>
+            <span class="oss-state" :class="{ 'is-loading': telemetry.status === 'loading' }">
+              {{ telemetry.status === 'live' ? 'SYNCED' : telemetry.status === 'loading' ? 'SYNCING…' : 'STATIC CACHE' }}
+            </span>
           </div>
 
           <div class="oss-metrics">
@@ -219,6 +221,22 @@ const LANG_COLORS = ['var(--accent)', 'var(--info)', 'var(--live)', 'var(--warn)
   border-radius: 4px;
   font-size: 0.6rem;
   font-weight: 700;
+}
+
+.oss-state.is-loading {
+  color: var(--warn);
+  background: var(--accent-soft);
+  animation: stateBlink 1.2s ease-in-out infinite;
+}
+
+@keyframes stateBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
 }
 
 .oss-metrics {

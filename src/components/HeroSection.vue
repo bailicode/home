@@ -495,6 +495,17 @@ function runCurrentHint() {
   height: 100%;
   border-radius: 99px;
   background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  transform-origin: left center;
+  animation: capGrow 0.6s var(--ease-ui) 0.22s both;
+}
+
+@keyframes capGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .cmd-teaser {

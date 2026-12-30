@@ -120,9 +120,41 @@ works:
       - Wails
       - 效率
 
+  - id: lan-beam
+    name: LanBeam 局域网快传
+    shortName: LanBeam 局域网快传
+    category: desktop
+    featured: true
+    widget: lan-beam
+    badge: ZERO-CGO LAN
+    summary: 极轻桌面端、零 CGO、纯局域网离线双向收发工具，扫码即传文字、截图、大文件与整目录。
+    description: >-
+      基于 Go + 系统 WebView 打造的极轻跨平台局域网快传工具（单二进制约 6.2–7.2 MiB，零 CGO），支持 Windows / macOS / Linux。双击启动即展示高清二维码，同一局域网内的手机或电脑扫码免装客户端即可互传文字、截图、大文件与整目录，全程不经过公网云端。
+    highlights:
+      - 双向流式传输 — 支持文字/代码、Ctrl+V 截图秒发、大文件 256KB 缓冲流式上传、HTTP Range 断点续传与目录流式 ZIP 打包
+      - 双模式安全隔离 — 宿主机 /api/host/* 仅限 127.0.0.1 + 32 字节 hostToken，远端设备可设 PIN 且默认禁止物理删除磁盘文件
+      - 内置多类型预览 — 支持图片灯箱、音视频流式播放、PDF 内嵌与 512KB 代码预览，危险活跃类型自动降级纯文本 + CSP
+      - 真·便携与托盘释放 — 复用系统 WebView2，关窗缩回托盘销毁子进程，支持便携目录模式与 10 分钟空闲自动暂停共享
+    notes: 遵循 MIT 开源协议，已发布 v0.1.0-pre.1 预发布版，提供 Windows / macOS / Linux（x64 & arm64）共 14 个安装包与便携包。
+    cover: ./covers/lan-beam.svg
+    screenshot: https://cdn.jsdelivr.net/gh/bailicode/lan-beam@main/assets/readme/showcase.png
+    github: https://github.com/bailicode/lan-beam
+    githubRepo: bailicode/lan-beam
+    download: https://github.com/bailicode/lan-beam/releases
+    stack:
+      - Go
+      - WebView2
+      - LAN
+      - Cross-Platform
+    tags:
+      - 局域网传输
+      - 离线
+      - 桌面端
+      - Go
+
   - id: bailicode-skill
-    name: bailicode-skill 百里开发技能套件
-    shortName: bailicode-skill
+    name: baili-skills 百里开发技能套件
+    shortName: baili-skills
     category: cloud-native
     featured: true
     widget: bailicode-skill
@@ -139,6 +171,7 @@ works:
     notes: 所有技能均通过自动化规范门禁校验（每份 SKILL.md <= 100 行、零断链）；支持 npx 与内置 CLI 两种安装方式。
     cover: ./covers/bailicode-skill.svg
     screenshot: ./covers/bailicode-skill.jpg
+    url: https://bailicode.github.io/baili-skills/
     github: https://github.com/bailicode/baili-skills
     githubRepo: bailicode/baili-skills
     stack:
@@ -152,12 +185,42 @@ works:
       - 工作流
       - CLI
 
+  - id: hub
+    name: 百里觅码 · 开源仓库全览 (Hub)
+    shortName: 开源仓库全览 Hub
+    category: web-tools
+    featured: true
+    widget: hub
+    badge: 142 OSS INDEX
+    summary: 按期号倒序整理的 GitHub 宝藏开源项目索引站，中文一句话直出核心用途，支持 8 大分类与多标签 AND/OR 过滤。
+    description: >-
+      将每期精选开源项目沉淀为纯静态倒序索引站，已收录 142 个高质量 GitHub 仓库并横跨 Agent、系统网络、开发工具、影音设计、大模型与安全等 8 大领域。所有元数据预构建为静态快照托管，访客端零 GitHub API 限流，并由 GitHub Actions 每周自动刷新全站 Star 数据。
+    highlights:
+      - 期号严格倒序 — 最新一期永远置顶，卡片直出中文一句话定位、owner/repo、主语言、Star 数与开源协议
+      - 多维组合检索 — 支持 8 大领域、多标签 AND/OR 交并集、编程语言筛选、/ 快捷键全文搜索与 #期号 精确跳转
+      - 双视图与双主题 — 一键切换卡片网格 / 高密度清单视图，筛选状态同步写入 URL 便于直接分享
+      - 纯静态零限流 — 离线静态快照托管 + 每周自动化刷新 Star 数，访问极速稳定
+    notes: 遵循 GPL-3.0 开源协议，双端托管于 hub.bailicode.com 与 GitHub Pages。
+    cover: ./covers/hub.svg
+    screenshot: https://cdn.jsdelivr.net/gh/bailicode/hub@main/assets/readme/preview-dark.png
+    url: https://hub.bailicode.com/
+    github: https://github.com/bailicode/hub
+    githubRepo: bailicode/hub
+    stack:
+      - TypeScript
+      - Vite
+      - Static
+      - GitHub Actions
+    tags:
+      - github
+      - 导航
+      - 开源策展
+      - 索引
+
   - id: k1s
     name: k1s
     shortName: k1s
     category: cloud-native
-    featured: true
-    widget: k1s
     badge: 28 K8S OPS
     summary: 面向 Kubernetes 管理的快捷命令行工具，大幅缩减 kubectl 指令长度。
     description: 专为高频操作 Kubernetes 集群打造的 Go 命令行效率工具。对冗长的 kubectl 常用命令进行语义抽象与快捷映射，支持 28 种 K8s 核心资源操作，让日常排障与发布快人一步。
@@ -183,8 +246,6 @@ works:
     name: WinCleaner
     shortName: WinCleaner
     category: desktop
-    featured: true
-    widget: wincleaner
     badge: 5MB NATIVE
     summary: Windows 系统垃圾清理与优化工具，轻量高效，仅 5M 大小。
     description: 面向 Windows 的轻量级系统清理、内存释放与硬件实时监控桌面工具。单文件体积极致压缩至约 5MB，无广告、无后台驻留捆绑。
@@ -212,8 +273,6 @@ works:
     name: 词环 lexiloop
     shortName: 词环 lexiloop
     category: web-tools
-    featured: true
-    widget: lexiloop
     badge: OFFLINE-FIRST
     summary: 循环背单词，轻盈不打扰。免费、无广、离线可用的 Web + 桌面双端英语记忆工具。
     description: 一款免费、无广告、轻量且离线可用的英语单词循环记忆工具（联网即可播放仿真人语音）。提供 Web 与桌面双端体验，无需注册、无需强制联网，学习数据全部安全存储在本地。
@@ -241,8 +300,6 @@ works:
     name: 桌面批量处理图片 (picslim)
     shortName: picslim
     category: desktop
-    featured: true
-    widget: picslim
     badge: WAILS CROSS-OS
     summary: 基于 Wails 构建的跨平台桌面批量图片压缩工具，支持并排预览与收益守护。
     description: 一款基于 Wails（Go + 现代 Web UI）打造的跨平台桌面图片批量压缩工具，原生支持 Windows、Linux 和 macOS，全面兼容 AMD64 与 ARM64 架构。
@@ -265,36 +322,6 @@ works:
       - 批量处理
       - 桌面端
       - Wails
-
-  - id: lan-beam
-    name: LanBeam 局域网快传
-    shortName: LanBeam 局域网快传
-    category: desktop
-    badge: ZERO-CGO LAN
-    summary: 极轻桌面端、零 CGO、纯局域网离线双向收发工具，扫码即传文字、截图、大文件与整目录。
-    description: >-
-      基于 Go + 系统 WebView 打造的极轻跨平台局域网快传工具（单二进制约 6.2–7.2 MiB，零 CGO），支持 Windows / macOS / Linux。双击启动即展示高清二维码，同一局域网内的手机或电脑扫码免装客户端即可互传文字、截图、大文件与整目录，全程不经过公网云端。
-    highlights:
-      - 双向流式传输 — 支持文字/代码、Ctrl+V 截图秒发、大文件 256KB 缓冲流式上传、HTTP Range 断点续传与目录流式 ZIP 打包
-      - 双模式安全隔离 — 宿主机 /api/host/* 仅限 127.0.0.1 + 32 字节 hostToken，远端设备可设 PIN 且默认禁止物理删除磁盘文件
-      - 内置多类型预览 — 支持图片灯箱、音视频流式播放、PDF 内嵌与 512KB 代码预览，危险活跃类型自动降级纯文本 + CSP
-      - 真·便携与托盘释放 — 复用系统 WebView2，关窗缩回托盘销毁子进程，支持便携目录模式与 10 分钟空闲自动暂停共享
-    notes: 遵循 MIT 开源协议，已发布 v0.1.0-pre.1 预发布版，提供 Windows / macOS / Linux（x64 & arm64）共 14 个安装包与便携包。
-    cover: ./covers/lan-beam.svg
-    screenshot: https://cdn.jsdelivr.net/gh/bailicode/lan-beam@main/assets/readme/showcase.png
-    github: https://github.com/bailicode/lan-beam
-    githubRepo: bailicode/lan-beam
-    download: https://github.com/bailicode/lan-beam/releases
-    stack:
-      - Go
-      - WebView2
-      - LAN
-      - Cross-Platform
-    tags:
-      - 局域网传输
-      - 离线
-      - 桌面端
-      - Go
 
   - id: baili-logo-skill
     name: baili-logo-skill 矢量 LOGO 设计技能
@@ -325,36 +352,6 @@ works:
       - Agent Skills
       - SVG
       - 品牌
-
-  - id: hub
-    name: 百里觅码 · 开源仓库全览 (Hub)
-    shortName: 开源仓库全览 Hub
-    category: web-tools
-    badge: 142 OSS INDEX
-    summary: 按期号倒序整理的 GitHub 宝藏开源项目索引站，中文一句话直出核心用途，支持 8 大分类与多标签 AND/OR 过滤。
-    description: >-
-      将每期精选开源项目沉淀为纯静态倒序索引站，已收录 142 个高质量 GitHub 仓库并横跨 Agent、系统网络、开发工具、影音设计、大模型与安全等 8 大领域。所有元数据预构建为静态快照托管，访客端零 GitHub API 限流，并由 GitHub Actions 每周自动刷新全站 Star 数据。
-    highlights:
-      - 期号严格倒序 — 最新一期永远置顶，卡片直出中文一句话定位、owner/repo、主语言、Star 数与开源协议
-      - 多维组合检索 — 支持 8 大领域、多标签 AND/OR 交并集、编程语言筛选、/ 快捷键全文搜索与 #期号 精确跳转
-      - 双视图与双主题 — 一键切换卡片网格 / 高密度清单视图，筛选状态同步写入 URL 便于直接分享
-      - 纯静态零限流 — 离线静态快照托管 + 每周自动化刷新 Star 数，访问极速稳定
-    notes: 遵循 GPL-3.0 开源协议，双端托管于 hub.bailicode.com 与 GitHub Pages。
-    cover: ./covers/hub.svg
-    screenshot: https://cdn.jsdelivr.net/gh/bailicode/hub@main/assets/readme/preview-dark.png
-    url: https://hub.bailicode.com/
-    github: https://github.com/bailicode/hub
-    githubRepo: bailicode/hub
-    stack:
-      - TypeScript
-      - Vite
-      - Static
-      - GitHub Actions
-    tags:
-      - github
-      - 导航
-      - 开源策展
-      - 索引
 
   - id: baili-play
     name: 百里游乐厅 · BAILI PLAY

@@ -1,4 +1,5 @@
 import { ref } from 'vue';
+import { wipeTheme, type ThemeOrigin } from '@/utils/themeWipe';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -20,7 +21,7 @@ function readInitialTheme(): ThemeMode {
 
 const theme = ref<ThemeMode>(readInitialTheme());
 
-function applyTheme(next: ThemeMode) {
+function commitTheme(next: ThemeMode) {
   theme.value = next;
   if (typeof document !== 'undefined') {
     document.documentElement.setAttribute('data-theme', next);
@@ -36,13 +37,18 @@ function applyTheme(next: ThemeMode) {
   }
 }
 
+function applyTheme(next: ThemeMode, origin?: ThemeOrigin) {
+  if (next === theme.value) return;
+  wipeTheme(() => commitTheme(next), origin);
+}
+
 export function useTheme() {
-  function toggleTheme() {
-    applyTheme(theme.value === 'dark' ? 'light' : 'dark');
+  function toggleTheme(origin?: ThemeOrigin) {
+    applyTheme(theme.value === 'dark' ? 'light' : 'dark', origin);
   }
 
-  function setTheme(next: ThemeMode) {
-    applyTheme(next);
+  function setTheme(next: ThemeMode, origin?: ThemeOrigin) {
+    applyTheme(next, origin);
   }
 
   return {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { handleTablistKeydown } from '@/utils/tablist';
 
 interface WorkbenchModule {
   id: string;
@@ -146,7 +147,7 @@ function triggerQuickAction() {
     <div class="bw-body">
       <div class="bw-modules" role="tablist" aria-label="BailiDesk 核心模块">
         <button
-          v-for="mod in MODULES"
+          v-for="(mod, idx) in MODULES"
           :key="mod.id"
           type="button"
           role="tab"
@@ -157,6 +158,7 @@ function triggerQuickAction() {
             'is-unloaded': !mountedState[mod.id],
           }"
           @click="activeId = mod.id"
+          @keydown="handleTablistKeydown($event, idx, MODULES.length, (next) => (activeId = MODULES[next].id))"
         >
           <span
             class="bw-mod-led"

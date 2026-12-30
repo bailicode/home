@@ -5,6 +5,7 @@ import { CATEGORIES, getFeaturedWorks, portfolio } from '@/data/portfolio';
 import { useTheme } from '@/composables/useTheme';
 import { useGithubTelemetry } from '@/composables/useGithubTelemetry';
 import { initBaiduAnalytics } from '@/composables/useAnalytics';
+import { isImeComposing } from '@/utils/ime';
 import SiteHeader from './components/SiteHeader.vue';
 import HeroSection from './components/HeroSection.vue';
 import FeaturedLab from './components/FeaturedLab.vue';
@@ -50,16 +51,28 @@ function closeTerminal() {
 }
 
 function openWorkDrawer(work: WorkItem) {
+  terminalOpen.value = false;
+  pendingCommand.value = undefined;
   activeWork.value = work;
 }
 
 function isTypingTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
   const tag = target.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+  return (
+    tag === 'INPUT' ||
+    tag === 'TEXTAREA' ||
+    tag === 'SELECT' ||
+    tag === 'BUTTON' ||
+    tag === 'A' ||
+    target.isContentEditable ||
+    target.getAttribute('role') === 'button'
+  );
 }
 
 function onGlobalKeydown(e: KeyboardEvent) {
+  if (isImeComposing(e)) return;
+
   // Cmd+K or Ctrl+K toggles Baili Mini-Terminal
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();

@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue';
 import type { GithubRepoStats, WorkCategory, WorkItem } from '@/types/portfolio';
 import { CATEGORIES, CATEGORY_MAP, getWorkIndexLabel } from '@/data/portfolio';
+import { handleTablistKeydown } from '@/utils/tablist';
+import { isImeComposing, isPlainEnter } from '@/utils/ime';
 import BlueprintCover from './BlueprintCover.vue';
 
 const props = defineProps<{
@@ -74,8 +76,25 @@ function resetFilters() {
 }
 
 function focusSearch() {
-  searchInputRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  setTimeout(() => searchInputRef.value?.focus(), 220);
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  searchInputRef.value?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  searchInputRef.value?.focus({ preventScroll: true });
+}
+
+function onSearchKeydown(e: KeyboardEvent) {
+  if (isImeComposing(e)) return;
+  if (e.key === 'Escape' && query.value) {
+    e.preventDefault();
+    query.value = '';
+  }
+}
+
+function onRowKeydown(e: KeyboardEvent, work: WorkItem) {
+  if (isImeComposing(e)) return;
+  if (isPlainEnter(e) || e.key === ' ') {
+    e.preventDefault();
+    openPrimary(work);
+  }
 }
 
 defineExpose({ focusSearch });
@@ -98,7 +117,7 @@ defineExpose({ focusSearch });
       <div class="control-bar">
         <div class="cat-tabs" role="tablist" aria-label="按工程领域筛选">
           <button
-            v-for="cat in CATEGORIES"
+            v-for="(cat, idx) in CATEGORIES"
             :key="cat.id"
             type="button"
             role="tab"
@@ -106,6 +125,7 @@ defineExpose({ focusSearch });
             class="cat-tab"
             :class="{ active: activeCategory === cat.id }"
             @click="activeCategory = cat.id"
+            @keydown="handleTablistKeydown($event, idx, CATEGORIES.length, (next) => (activeCategory = CATEGORIES[next].id))"
           >
             <span class="cat-label">{{ cat.label }}</span>
             <span class="cat-count">{{ categoryCounts[cat.id] ?? 0 }}</span>
@@ -124,8 +144,9 @@ defineExpose({ focusSearch });
               type="text"
               enterkeyhint="search"
               placeholder="搜索项目、技术栈、标签..."
-              aria-label="搜索作品"
+              aria-label="搜索作品（按 Esc 清空）"
               class="search-input"
+              @keydown="onSearchKeydown"
             />
             <kbd v-if="!query" class="kbd-cap search-kbd">/</kbd>
             <button v-else type="button" class="clear-btn" aria-label="清空搜索" @click="query = ''">×</button>
@@ -166,9 +187,10 @@ defineExpose({ focusSearch });
       <!-- Grid Gallery View -->
       <div v-if="filteredWorks.length && viewMode === 'grid'" class="works-grid">
         <article
-          v-for="work in filteredWorks"
+          v-for="(work, idx) in filteredWorks"
           :key="work.id"
           class="work-card"
+          :style="{ '--i': idx }"
         >
           <div class="card-media">
             <BlueprintCover :work="work" :index-label="getWorkIndexLabel(work.id)" />
@@ -255,9 +277,12 @@ defineExpose({ focusSearch });
             <tr
               v-for="work in filteredWorks"
               :key="work.id"
+              tabindex="0"
               class="spec-row"
-              :title="getPrimaryUrl(work) ? `点击直接进入${getPrimaryLabel(work)}` : '查看详情'"
+              :title="getPrimaryUrl(work) ? `点击或按 Enter 进入${getPrimaryLabel(work)}` : '按 Enter 查看详情'"
+              :aria-label="`${work.name} — ${getPrimaryLabel(work)}`"
               @click="openPrimary(work)"
+              @keydown="onRowKeydown($event, work)"
             >
               <td class="cell-num">{{ getWorkIndexLabel(work.id) }}</td>
               <td class="cell-main">
@@ -424,7 +449,12 @@ defineExpose({ focusSearch });
   width: 100%;
   font-size: 0.82rem;
   color: var(--text);
-  outline: none;
+  border-radius: 4px;
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .search-input::placeholder {
@@ -476,7 +506,7 @@ defineExpose({ focusSearch });
 /* Gallery grid */
 .works-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
   gap: 1.25rem;
 }
 
@@ -496,8 +526,12 @@ defineExpose({ focusSearch });
   flex-direction: column;
   cursor: pointer;
   box-shadow: var(--specular), var(--shadow-card);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+  animation: revealUp 0.34s var(--ease-ui) both;
+  animation-delay: calc(min(var(--i, 0), 9) * 26ms);
   transition:
-    transform 0.24s var(--ease-out-expo),
+    transform 0.24s var(--ease-ui),
     border-color 0.2s ease;
 }
 
@@ -533,7 +567,9 @@ defineExpose({ focusSearch });
 }
 
 .card-primary-link:focus-visible {
-  outline: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .card-primary-link::after {
@@ -731,8 +767,14 @@ defineExpose({ focusSearch });
   border-bottom: none;
 }
 
-.spec-row:hover {
+.spec-row:hover,
+.spec-row:focus-visible {
   background: var(--surface-hover);
+}
+
+.spec-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .spec-table td {
@@ -741,11 +783,36 @@ defineExpose({ focusSearch });
 }
 
 .cell-num {
+  position: relative;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--accent);
   font-weight: 700;
   width: 56px;
+}
+
+.cell-num::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 18px;
+  border-radius: 0 2px 2px 0;
+  background: var(--border-strong);
+  opacity: 0.5;
+  transform: translateY(-50%);
+  transition:
+    height 0.22s var(--ease-ui),
+    opacity 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.spec-row:hover .cell-num::before,
+.spec-row:focus-visible .cell-num::before {
+  height: calc(100% - 14px);
+  opacity: 1;
+  background: var(--accent);
 }
 
 .row-title {

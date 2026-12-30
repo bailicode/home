@@ -3,6 +3,8 @@ import type { GithubRepoStats, WorkItem } from '@/types/portfolio';
 import { CATEGORY_MAP } from '@/data/portfolio';
 import BailiWorkWidget from './widgets/BailiWorkWidget.vue';
 import BailicodeSkillWidget from './widgets/BailicodeSkillWidget.vue';
+import LanBeamWidget from './widgets/LanBeamWidget.vue';
+import HubWidget from './widgets/HubWidget.vue';
 import WinCleanerWidget from './widgets/WinCleanerWidget.vue';
 import K1sWidget from './widgets/K1sWidget.vue';
 import PicslimWidget from './widgets/PicslimWidget.vue';
@@ -20,6 +22,9 @@ const emit = defineEmits<{
 }>();
 
 function getSpanClass(idx: number, total: number): string {
+  if (total === 3) {
+    return idx === 0 ? 'span-full' : 'span-half';
+  }
   if (total % 2 === 1 && idx === total - 1) return 'span-full';
   const row = Math.floor(idx / 2);
   const col = idx % 2;
@@ -37,7 +42,7 @@ function getSpanClass(idx: number, total: number): string {
           <h2 class="section-title">精选代表作 · 可交互实验台</h2>
         </div>
         <p class="section-desc">
-          挑出横跨全能桌面工作台、AI 编程工作流、云原生 CLI、系统底层与离线 Web 产品的 {{ works.length }} 个代表作，把核心能力浓缩成可直接上手把玩的微缩仪器面板。
+          挑出横跨全能桌面工作台、局域网离线传输、AI 编程工作流与开源策展索引的 {{ works.length }} 个代表作，把核心能力浓缩成可直接上手把玩的微缩仪器面板。
         </p>
       </div>
 
@@ -72,7 +77,11 @@ function getSpanClass(idx: number, total: number): string {
           </div>
 
           <div class="bento-intro">
-            <h3 class="bento-title" @click="emit('select', work)">{{ work.name }}</h3>
+            <h3 class="bento-title">
+              <button type="button" class="bento-title-btn" @click="emit('select', work)">
+                {{ work.name }}
+              </button>
+            </h3>
             <p class="bento-summary">{{ work.summary }}</p>
           </div>
 
@@ -80,6 +89,8 @@ function getSpanClass(idx: number, total: number): string {
           <div class="bento-widget">
             <BailiWorkWidget v-if="work.widget === 'baili-work'" />
             <BailicodeSkillWidget v-else-if="work.widget === 'bailicode-skill'" />
+            <LanBeamWidget v-else-if="work.widget === 'lan-beam'" />
+            <HubWidget v-else-if="work.widget === 'hub'" />
             <WinCleanerWidget v-else-if="work.widget === 'wincleaner'" />
             <K1sWidget
               v-else-if="work.widget === 'k1s'"
@@ -104,7 +115,7 @@ function getSpanClass(idx: number, total: number): string {
                 class="mini-link is-live"
               >
                 <span class="status-led" aria-hidden="true" />
-                <span>{{ work.category === 'desktop' ? '在线手册 ↗' : '在线版 ↗' }}</span>
+                <span>{{ work.id === 'bailicode-skill' ? '在线文档 ↗' : work.category === 'desktop' ? '在线手册 ↗' : '在线版 ↗' }}</span>
               </a>
               <a
                 v-if="work.download"
@@ -151,6 +162,10 @@ function getSpanClass(idx: number, total: number): string {
 
   .span-compact {
     grid-column: span 5;
+  }
+
+  .span-half {
+    grid-column: span 6;
   }
 
   .span-full {
@@ -280,12 +295,25 @@ function getSpanClass(idx: number, total: number): string {
   font-size: 1.24rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.bento-title-btn {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border-radius: 5px;
   cursor: pointer;
   transition: color 0.18s ease;
 }
 
-.bento-title:hover {
+.bento-title-btn:hover,
+.bento-title-btn:focus-visible {
   color: var(--accent);
+}
+
+.bento-title-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .bento-summary {

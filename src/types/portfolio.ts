@@ -3,6 +3,8 @@ export type WorkCategory = 'cloud-native' | 'desktop' | 'web-tools' | 'writing';
 export type FeaturedWidgetKind =
   | 'baili-work'
   | 'bailicode-skill'
+  | 'lan-beam'
+  | 'hub'
   | 'wincleaner'
   | 'k1s'
   | 'picslim'

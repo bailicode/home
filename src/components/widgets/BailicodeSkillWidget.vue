@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
+import { handleTablistKeydown } from '@/utils/tablist';
 
 type RouteId = 'new' | 'legacy' | 'overnight';
 
@@ -146,9 +147,9 @@ onBeforeUnmount(() => {
 <template>
   <div class="bs-panel" @click.stop>
     <div class="bs-top">
-      <div class="bs-routes" role="tablist" aria-label="bailicode-skill 推荐工作流">
+      <div class="bs-routes" role="tablist" aria-label="baili-skills 推荐工作流">
         <button
-          v-for="route in ROUTES"
+          v-for="(route, idx) in ROUTES"
           :key="route.id"
           type="button"
           role="tab"
@@ -156,6 +157,7 @@ onBeforeUnmount(() => {
           class="bs-pill"
           :class="{ active: activeRouteId === route.id }"
           @click="selectRoute(route)"
+          @keydown="handleTablistKeydown($event, idx, ROUTES.length, (next) => selectRoute(ROUTES[next]))"
         >
           {{ route.label }}
         </button>
@@ -196,7 +198,7 @@ onBeforeUnmount(() => {
       @click="copyInstallCmd"
     >
       <code class="bs-install-cmd">$ {{ INSTALL_CMD }}</code>
-      <span class="bs-copy-state" :class="{ 'is-copied': copied }">
+      <span class="bs-copy-state" :class="{ 'is-copied': copied }" aria-live="polite">
         {{ copied ? '已复制 ✓' : '复制' }}
       </span>
     </button>
@@ -399,5 +401,18 @@ onBeforeUnmount(() => {
 
 .bs-copy-state.is-copied {
   color: var(--live);
+  animation: copyPop 0.28s var(--ease-ui);
+}
+
+@keyframes copyPop {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 </style>

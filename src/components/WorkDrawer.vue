@@ -2,6 +2,8 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { GithubRepoStats, WorkItem } from '@/types/portfolio';
 import { CATEGORY_MAP, getWorkIndexLabel } from '@/data/portfolio';
+import { useOverlayFocus } from '@/composables/useOverlayFocus';
+import { isImeComposing } from '@/utils/ime';
 import BlueprintCover from './BlueprintCover.vue';
 
 const props = defineProps<{
@@ -18,6 +20,7 @@ const emit = defineEmits<{
 const copied = ref(false);
 const showScreenshot = ref(false);
 const screenshotFailed = ref(false);
+const sheetEl = ref<HTMLElement | null>(null);
 let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 const currentIndex = computed(() => {
@@ -48,15 +51,14 @@ function onScreenshotError() {
   showScreenshot.value = false;
 }
 
+useOverlayFocus(() => Boolean(props.work), () => sheetEl.value, { focusSelector: '.close-btn' });
+
 watch(
   () => props.work,
-  (val) => {
+  () => {
     copied.value = false;
     showScreenshot.value = false;
     screenshotFailed.value = false;
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = val ? 'hidden' : '';
-    }
   },
 );
 
@@ -75,7 +77,7 @@ async function copyPrimaryUrl() {
 }
 
 function onKeydown(e: KeyboardEvent) {
-  if (!props.work) return;
+  if (!props.work || isImeComposing(e)) return;
   if (e.key === 'Escape') {
     emit('close');
   } else if (e.key === 'ArrowLeft' && prevWork.value) {
@@ -88,7 +90,6 @@ function onKeydown(e: KeyboardEvent) {
 onMounted(() => window.addEventListener('keydown', onKeydown));
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown);
-  if (typeof document !== 'undefined') document.body.style.overflow = '';
   if (copyTimer) clearTimeout(copyTimer);
 });
 </script>
@@ -104,7 +105,7 @@ onBeforeUnmount(() => {
         :aria-label="`${work.name} 规格详情`"
         @click.self="emit('close')"
       >
-        <div class="drawer-sheet">
+        <div ref="sheetEl" tabindex="-1" class="drawer-sheet">
           <!-- Sticky Drawer Header -->
           <div class="drawer-head">
             <div class="drawer-meta">
@@ -227,7 +228,14 @@ onBeforeUnmount(() => {
                 >
                   <span>下载 Release ↓</span>
                 </a>
-                <button v-if="shareUrl" type="button" class="btn btn-ghost" @click="copyPrimaryUrl">
+                <button
+                  v-if="shareUrl"
+                  type="button"
+                  class="btn btn-ghost"
+                  :class="{ 'is-copied': copied }"
+                  aria-live="polite"
+                  @click="copyPrimaryUrl"
+                >
                   {{ copied ? '已复制链接 ✓' : '复制地址' }}
                 </button>
               </div>
@@ -267,10 +275,17 @@ onBeforeUnmount(() => {
   inset: 0;
   z-index: 120;
   background: var(--backdrop);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   display: flex;
   justify-content: flex-end;
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .drawer-backdrop {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  }
 }
 
 .drawer-sheet {
@@ -534,6 +549,24 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   gap: 0.65rem;
   padding-top: 0.35rem;
+}
+
+.drawer-actions .is-copied {
+  color: var(--live);
+  border-color: var(--live);
+  animation: copyPop 0.28s var(--ease-ui);
+}
+
+@keyframes copyPop {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .drawer-foot {

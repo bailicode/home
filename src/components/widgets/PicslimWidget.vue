@@ -136,7 +136,7 @@ function onPointerUp() {
     </div>
 
     <div class="ps-foot">
-      <span>拖动滑块对比 · 支持 JPEG / PNG / WebP</span>
+      <span>拖动或方向键对比 · JPEG / PNG / WebP</span>
       <span class="ps-save-accent">节省 {{ stats.saving }}</span>
     </div>
   </div>
@@ -201,6 +201,11 @@ function onPointerUp() {
   cursor: ew-resize;
   user-select: none;
   touch-action: none;
+}
+
+.ps-stage:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .ps-layer {

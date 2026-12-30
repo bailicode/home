@@ -4,36 +4,11 @@ import { useTheme } from '@/composables/useTheme';
 
 type Vec3 = [number, number, number];
 
-interface PolyModel {
-  vertices: Vec3[];
-  faces: number[][];
-  accentFace: number;
-}
-
 interface TrailNode {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  life: number;
-  maxLife: number;
-}
-
-interface Solid3D {
-  modelIndex: number;
-  x: number;
-  y: number;
-  z: number;
-  vx: number;
-  vy: number;
-  vz: number;
-  size: number;
-  rx: number;
-  ry: number;
-  rz: number;
-  vrx: number;
-  vry: number;
-  vrz: number;
   life: number;
   maxLife: number;
 }
@@ -54,14 +29,11 @@ interface Palette {
   accentRgb: string;
   facetFillRgb: string;
   facetShadeRgb: string;
-  shadowRgb: string;
 }
 
 const GRID_STEP = 64;
 const FIELD_RADIUS = 276;
-const MAX_SOLIDS = 14;
 const MAX_TRAIL = 18;
-const SPAWN_DIST = 48;
 const FOV = 540;
 
 const BLOCKED_SELECTOR = [
@@ -85,113 +57,15 @@ const BLOCKED_SELECTOR = [
   '.spec-table-wrap',
   '.control-bar',
   '.drawer-backdrop',
-  '.terminal-backdrop',
+  '.term-backdrop',
 ].join(',');
 
 // Unit-radius normalized light vector from upper-left-front
 const LIGHT: Vec3 = normalize([-0.45, -0.58, 0.68]);
-const HALF_VEC: Vec3 = normalize([LIGHT[0], LIGHT[1], LIGHT[2] + 1]);
 
 function normalize(v: Vec3): Vec3 {
   const len = Math.hypot(v[0], v[1], v[2]) || 1;
   return [v[0] / len, v[1] / len, v[2] / len];
-}
-
-function buildHexPrism(): PolyModel {
-  const r = 0.86;
-  const h = 0.62;
-  const vertices: Vec3[] = [];
-  for (let i = 0; i < 6; i += 1) {
-    const a = (i * Math.PI) / 3;
-    vertices.push([Math.cos(a) * r, Math.sin(a) * r, h]);
-  }
-  for (let i = 0; i < 6; i += 1) {
-    const a = (i * Math.PI) / 3;
-    vertices.push([Math.cos(a) * r, Math.sin(a) * r, -h]);
-  }
-  const faces: number[][] = [
-    [0, 1, 2, 3, 4, 5], // top
-    [11, 10, 9, 8, 7, 6], // bottom
-  ];
-  for (let i = 0; i < 6; i += 1) {
-    const n = (i + 1) % 6;
-    faces.push([i, i + 6, n + 6, n]);
-  }
-  return { vertices, faces, accentFace: 0 };
-}
-
-const MODELS: PolyModel[] = [
-  // Cube (outward CCW winding in right-handed coords with +Z toward viewer)
-  {
-    vertices: [
-      [-0.72, -0.72, 0.72],
-      [0.72, -0.72, 0.72],
-      [0.72, 0.72, 0.72],
-      [-0.72, 0.72, 0.72],
-      [-0.72, -0.72, -0.72],
-      [0.72, -0.72, -0.72],
-      [0.72, 0.72, -0.72],
-      [-0.72, 0.72, -0.72],
-    ],
-    faces: [
-      [0, 1, 2, 3], // front (+Z)
-      [5, 4, 7, 6], // back (-Z)
-      [4, 0, 3, 7], // left (-X)
-      [1, 5, 6, 2], // right (+X)
-      [4, 5, 1, 0], // top (-Y)
-      [3, 2, 6, 7], // bottom (+Y)
-    ],
-    accentFace: 4,
-  },
-  // Octahedron
-  {
-    vertices: [
-      [0, 0, 1], // 0 front
-      [0, 0, -1], // 1 back
-      [1, 0, 0], // 2 right
-      [-1, 0, 0], // 3 left
-      [0, -1, 0], // 4 top
-      [0, 1, 0], // 5 bottom
-    ],
-    faces: [
-      [0, 2, 4],
-      [0, 4, 3],
-      [0, 3, 5],
-      [0, 5, 2],
-      [1, 4, 2],
-      [1, 3, 4],
-      [1, 5, 3],
-      [1, 2, 5],
-    ],
-    accentFace: 0,
-  },
-  // Hexagonal Prism
-  buildHexPrism(),
-];
-
-function rotate3D(v: Vec3, rx: number, ry: number, rz: number): Vec3 {
-  const cx = Math.cos(rx);
-  const sx = Math.sin(rx);
-  const cy = Math.cos(ry);
-  const sy = Math.sin(ry);
-  const cz = Math.cos(rz);
-  const sz = Math.sin(rz);
-
-  // Rotate X
-  const y1 = v[1] * cx - v[2] * sx;
-  const z1 = v[1] * sx + v[2] * cx;
-  const x1 = v[0];
-
-  // Rotate Y
-  const x2 = x1 * cy + z1 * sy;
-  const z2 = -x1 * sy + z1 * cy;
-  const y2 = y1;
-
-  // Rotate Z
-  const x3 = x2 * cz - y2 * sz;
-  const y3 = x2 * sz + y2 * cz;
-
-  return [x3, y3, z2];
 }
 
 function cross(a: Vec3, b: Vec3): Vec3 {
@@ -233,16 +107,11 @@ let pointerY = 0;
 let targetEnergy = 0;
 let energy = 0;
 let insideBlank = false;
-let hasLastSpawn = false;
-let lastSpawnX = 0;
-let lastSpawnY = 0;
 let lastMoveX = 0;
 let lastMoveY = 0;
 let lastMoveTime = 0;
-let nextModelIdx = 0;
 
 const trails: TrailNode[] = [];
-const solids: Solid3D[] = [];
 const rings: PulseRing[] = [];
 
 function getPalette(): Palette {
@@ -253,7 +122,6 @@ function getPalette(): Palette {
       accentRgb: '217, 65, 17',
       facetFillRgb: '250, 249, 245',
       facetShadeRgb: '205, 198, 184',
-      shadowRgb: '18, 20, 23',
     };
   }
   return {
@@ -262,7 +130,6 @@ function getPalette(): Palette {
     accentRgb: '255, 84, 31',
     facetFillRgb: '214, 220, 232',
     facetShadeRgb: '10, 12, 16',
-    shadowRgb: '0, 0, 0',
   };
 }
 
@@ -284,35 +151,6 @@ function resize() {
   }
 }
 
-function spawnSolid(x: number, y: number, vx: number, vy: number, gentle = false) {
-  if (solids.length >= MAX_SOLIDS) {
-    solids.shift();
-  }
-  const jitterAngle = Math.random() * Math.PI * 2;
-  const jitterDist = gentle ? 18 + Math.random() * 24 : 10 + Math.random() * 18;
-  const modelIndex = nextModelIdx % MODELS.length;
-  nextModelIdx += 1;
-
-  solids.push({
-    modelIndex,
-    x: x + Math.cos(jitterAngle) * jitterDist,
-    y: y + Math.sin(jitterAngle) * jitterDist,
-    z: gentle ? 28 + Math.random() * 26 : 18 + Math.random() * 28,
-    vx: vx * 0.28 + (Math.random() - 0.5) * (gentle ? 36 : 18),
-    vy: vy * 0.28 + (Math.random() - 0.5) * (gentle ? 36 : 18),
-    vz: gentle ? 26 + Math.random() * 18 : 16 + Math.random() * 18,
-    size: gentle ? 14 + Math.random() * 10 : 10 + Math.random() * 10,
-    rx: Math.random() * Math.PI * 2,
-    ry: Math.random() * Math.PI * 2,
-    rz: Math.random() * Math.PI * 2,
-    vrx: (Math.random() - 0.5) * (gentle ? 1.15 : 1.5),
-    vry: (Math.random() > 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.9),
-    vrz: (Math.random() - 0.5) * 0.7,
-    life: 0,
-    maxLife: gentle ? 2.4 + Math.random() * 0.8 : 1.65 + Math.random() * 0.75,
-  });
-}
-
 function ensureRunning() {
   if (disabled || rafId !== null || document.hidden) return;
   lastTime = performance.now();
@@ -330,7 +168,6 @@ function onPointerMove(e: PointerEvent) {
 
   if (!blank) {
     targetEnergy = 0;
-    hasLastSpawn = false;
     lastMoveTime = now;
     return;
   }
@@ -349,16 +186,6 @@ function onPointerMove(e: PointerEvent) {
   if (!lastTrail || Math.hypot(e.clientX - lastTrail.x, e.clientY - lastTrail.y) >= 18) {
     if (trails.length >= MAX_TRAIL) trails.shift();
     trails.push({ x: e.clientX, y: e.clientY, vx, vy, life: 0, maxLife: 0.75 });
-  }
-
-  if (!hasLastSpawn) {
-    hasLastSpawn = true;
-    lastSpawnX = e.clientX;
-    lastSpawnY = e.clientY;
-  } else if (Math.hypot(e.clientX - lastSpawnX, e.clientY - lastSpawnY) >= SPAWN_DIST) {
-    lastSpawnX = e.clientX;
-    lastSpawnY = e.clientY;
-    spawnSolid(e.clientX, e.clientY, vx, vy, false);
   }
 
   ensureRunning();
@@ -384,22 +211,19 @@ function onPointerDown(e: PointerEvent) {
     tiltY: (e.clientX / Math.max(1, vw) - 0.5) * 0.25,
   });
 
-  spawnSolid(e.clientX, e.clientY, 0, -28, true);
-  spawnSolid(e.clientX, e.clientY, 24, 10, true);
   ensureRunning();
 }
 
 function onPointerLeave() {
   insideBlank = false;
   targetEnergy = 0;
-  hasLastSpawn = false;
 }
 
 function onVisibilityChange() {
   if (document.hidden && rafId !== null) {
     cancelAnimationFrame(rafId);
     rafId = null;
-  } else if (!document.hidden && (solids.length || trails.length || rings.length || energy > 0.004)) {
+  } else if (!document.hidden && (trails.length || rings.length || energy > 0.004)) {
     ensureRunning();
   }
 }
@@ -589,127 +413,6 @@ function drawPulseRings(c: CanvasRenderingContext2D, pal: Palette) {
   }
 }
 
-function drawSolids(c: CanvasRenderingContext2D, pal: Palette) {
-  for (let i = 0; i < solids.length; i += 1) {
-    const s = solids[i];
-    const t = s.life / s.maxLife;
-    const fadeIn = smoothStep(t / 0.14);
-    const fadeOut = 1 - smoothStep((t - 0.58) / 0.42);
-    const alpha = fadeIn * fadeOut;
-    if (alpha <= 0.01) continue;
-
-    // Gentle parallax magnetic tilt from cursor proximity
-    const dx = pointerX - s.x;
-    const dy = pointerY - s.y;
-    const tiltGain = insideBlank ? Math.exp(-(dx * dx + dy * dy) / (260 * 260)) * 0.24 : 0;
-    const rx = s.rx + (dy / 260) * tiltGain;
-    const ry = s.ry - (dx / 260) * tiltGain;
-    const rz = s.rz;
-
-    const model = MODELS[s.modelIndex];
-    const curScale = s.size * (0.72 + 0.28 * fadeIn);
-    const floatLift = s.z;
-
-    // Cast ground shadow on z=0 plane
-    const shadowX = s.x + floatLift * 0.34;
-    const shadowY = s.y + floatLift * 0.42;
-    const shadowR = curScale * (0.78 + floatLift * 0.008);
-    c.save();
-    c.beginPath();
-    c.ellipse(shadowX, shadowY, shadowR * 1.15, shadowR * 0.58, 0, 0, Math.PI * 2);
-    c.fillStyle = `rgba(${pal.shadowRgb}, ${(alpha * (pal.isDark ? 0.36 : 0.12)).toFixed(4)})`;
-    c.fill();
-
-    // Slender vertical plumb line + precision '+' anchor crosshair on ground
-    c.strokeStyle = `rgba(${pal.lineRgb}, ${(alpha * (pal.isDark ? 0.18 : 0.2)).toFixed(4)})`;
-    c.lineWidth = 0.85;
-    c.setLineDash([2.5, 3.5]);
-    c.beginPath();
-    c.moveTo(s.x, s.y);
-    c.lineTo(s.x, s.y - floatLift * 0.52);
-    c.stroke();
-    c.setLineDash([]);
-
-    c.beginPath();
-    c.moveTo(s.x - 4, s.y);
-    c.lineTo(s.x + 4, s.y);
-    c.moveTo(s.x, s.y - 4);
-    c.lineTo(s.x, s.y + 4);
-    c.strokeStyle = `rgba(${pal.accentRgb}, ${(alpha * 0.48).toFixed(4)})`;
-    c.stroke();
-    c.restore();
-
-    // Compute world-space rotated & perspective-projected vertices
-    const centerY = s.y - floatLift * 0.52;
-    const worldVerts: Vec3[] = model.vertices.map((v) => {
-      const rv = rotate3D(v, rx, ry, rz);
-      return [rv[0] * curScale, rv[1] * curScale, rv[2] * curScale];
-    });
-    const projVerts = worldVerts.map((v) => {
-      const p = FOV / Math.max(120, FOV - (v[2] + floatLift));
-      return [s.x + v[0] * p, centerY + v[1] * p, v[2]] as [number, number, number];
-    });
-
-    // Painter's depth sort for faces
-    const faceOrder = model.faces
-      .map((indices, fIdx) => {
-        let sumZ = 0;
-        for (let k = 0; k < indices.length; k += 1) {
-          sumZ += worldVerts[indices[k]][2];
-        }
-        return { indices, fIdx, avgZ: sumZ / indices.length };
-      })
-      .sort((a, b) => a.avgZ - b.avgZ);
-
-    c.lineJoin = 'round';
-    c.lineCap = 'round';
-
-    for (let f = 0; f < faceOrder.length; f += 1) {
-      const { indices, fIdx } = faceOrder[f];
-      const n = computeNormal(
-        worldVerts[indices[0]],
-        worldVerts[indices[1]],
-        worldVerts[indices[2]],
-      );
-      // Slight backface skip for solid crispness while keeping translucent glass feel
-      const frontFacing = n[2] >= -0.08;
-      if (!frontFacing && fIdx !== model.accentFace) continue;
-
-      const diff = Math.max(0, dot(n, LIGHT));
-      const spec = Math.pow(Math.max(0, dot(n, HALF_VEC)), 10);
-      const isAccent = fIdx === model.accentFace;
-
-      c.beginPath();
-      c.moveTo(projVerts[indices[0]][0], projVerts[indices[0]][1]);
-      for (let k = 1; k < indices.length; k += 1) {
-        c.lineTo(projVerts[indices[k]][0], projVerts[indices[k]][1]);
-      }
-      c.closePath();
-
-      if (isAccent) {
-        const fillA = alpha * (pal.isDark ? 0.22 + diff * 0.26 : 0.16 + diff * 0.22);
-        c.fillStyle = `rgba(${pal.accentRgb}, ${fillA.toFixed(4)})`;
-        c.fill();
-        c.strokeStyle = `rgba(${pal.accentRgb}, ${(alpha * (pal.isDark ? 0.85 : 0.78)).toFixed(4)})`;
-        c.lineWidth = 1.25;
-        c.stroke();
-      } else {
-        if (diff > 0.35) {
-          const fillA = alpha * (pal.isDark ? 0.08 + diff * 0.16 + spec * 0.22 : 0.35 + diff * 0.42);
-          c.fillStyle = `rgba(${pal.facetFillRgb}, ${Math.min(0.85, fillA).toFixed(4)})`;
-        } else {
-          const fillA = alpha * (pal.isDark ? 0.32 + (0.35 - diff) * 0.3 : 0.16 + (0.35 - diff) * 0.32);
-          c.fillStyle = `rgba(${pal.facetShadeRgb}, ${Math.min(0.7, fillA).toFixed(4)})`;
-        }
-        c.fill();
-        c.strokeStyle = `rgba(${pal.lineRgb}, ${(alpha * (pal.isDark ? 0.42 : 0.36)).toFixed(4)})`;
-        c.lineWidth = 0.95;
-        c.stroke();
-      }
-    }
-  }
-}
-
 function tick(now: number) {
   const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
   lastTime = now;
@@ -733,35 +436,14 @@ function tick(now: number) {
     }
   }
 
-  const damp = Math.exp(-dt * 2.2);
-  for (let i = solids.length - 1; i >= 0; i -= 1) {
-    const s = solids[i];
-    s.life += dt;
-    if (s.life >= s.maxLife) {
-      solids.splice(i, 1);
-      continue;
-    }
-    s.x += s.vx * dt;
-    s.y += s.vy * dt;
-    s.z += s.vz * dt;
-    s.vx *= damp;
-    s.vy *= damp;
-    s.vz *= Math.exp(-dt * 1.4);
-    s.rx += s.vrx * dt;
-    s.ry += s.vry * dt;
-    s.rz += s.vrz * dt;
-  }
-
   if (ctx) {
     ctx.clearRect(0, 0, vw, vh);
     const pal = getPalette();
     drawReliefMesh(ctx, pal);
     drawPulseRings(ctx, pal);
-    drawSolids(ctx, pal);
   }
 
-  const stillActive =
-    energy > 0.004 || trails.length > 0 || solids.length > 0 || rings.length > 0;
+  const stillActive = energy > 0.004 || trails.length > 0 || rings.length > 0;
 
   if (stillActive && !document.hidden) {
     rafId = requestAnimationFrame(tick);

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { handleTablistKeydown } from '@/utils/tablist';
 
 defineProps<{
   worksCount?: number;
@@ -78,7 +79,7 @@ const savedPct = computed(() => {
     <div class="k1s-tabs">
       <div class="k1s-pills" role="tablist" aria-label="k1s 命令示例">
         <button
-          v-for="preset in PRESETS"
+          v-for="(preset, idx) in PRESETS"
           :key="preset.id"
           type="button"
           role="tab"
@@ -86,6 +87,7 @@ const savedPct = computed(() => {
           class="k1s-pill"
           :class="{ active: activeId === preset.id }"
           @click="activeId = preset.id"
+          @keydown="handleTablistKeydown($event, idx, PRESETS.length, (next) => (activeId = PRESETS[next].id))"
         >
           {{ preset.label }}
         </button>

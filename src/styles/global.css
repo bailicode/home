@@ -44,9 +44,14 @@ button {
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+[tabindex]:not([tabindex='-1']):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+button:not(:disabled):active:not(.btn) {
+  filter: brightness(0.92);
 }
 
 img,
@@ -319,7 +324,97 @@ section[id] {
   animation-delay: 0.24s;
 }
 
+/* 45° 对角斜扫主题切换（View Transitions） */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 0;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-wipe var(--wipe-ms, var(--dur-wipe)) var(--ease-wipe) both;
+}
+
+@keyframes theme-wipe {
+  from {
+    clip-path: polygon(
+      var(--wipe-x, 0px) var(--wipe-y, 0px),
+      var(--wipe-x, 0px) var(--wipe-y, 0px),
+      var(--wipe-x, 0px) var(--wipe-y, 0px)
+    );
+  }
+  to {
+    clip-path: polygon(
+      var(--wipe-x, 0px) var(--wipe-y, 0px),
+      calc(var(--wipe-x, 0px) + var(--wipe-ax, 100vmax))
+        calc(var(--wipe-y, 0px) + var(--wipe-ay, 0px)),
+      calc(var(--wipe-x, 0px) + var(--wipe-bx, 0px))
+        calc(var(--wipe-y, 0px) + var(--wipe-by, 100vmax))
+    );
+  }
+}
+
+/* 粗指针设备：图标与紧凑控件保证 >= 44px 触控热区 */
+@media (pointer: coarse) {
+  .btn,
+  .cat-tab,
+  .view-btn,
+  .search-box,
+  .icon-btn,
+  .terminal-pill,
+  .theme-rocker,
+  .close-btn,
+  .card-detail-btn,
+  .card-arrow,
+  .clear-btn,
+  .detail-link,
+  .mini-link,
+  .table-detail-btn,
+  .table-open,
+  .pager-btn,
+  .cover-switch-btn,
+  .key-hint,
+  .cmd-chip,
+  .run-btn,
+  .term-close,
+  .ps-pill,
+  .lx-acc,
+  .lx-btn,
+  .k1s-pill,
+  .k1s-launch,
+  .bw-mod-btn,
+  .bw-mount-toggle,
+  .bw-cmd-pill,
+  .bw-restore-btn,
+  .bs-pill,
+  .bs-cmd-btn,
+  .bs-install,
+  .lb-pill,
+  .lb-tab,
+  .lb-toggle,
+  .wc-action-btn {
+    min-height: 44px;
+  }
+
+  .icon-btn,
+  .card-detail-btn,
+  .card-arrow,
+  .close-btn,
+  .clear-btn {
+    min-width: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {

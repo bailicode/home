@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { SiteConfig, WorkItem } from '@/types/portfolio';
 import { useTheme } from '@/composables/useTheme';
+import { useOverlayFocus } from '@/composables/useOverlayFocus';
+import { isImeComposing, isPlainEnter } from '@/utils/ime';
 import { autocompleteCommand, executeCommand, type TerminalLine } from '@/utils/terminalEngine';
 
 const props = defineProps<{
@@ -19,8 +21,10 @@ const emit = defineEmits<{
 const { theme, setTheme, toggleTheme } = useTheme();
 
 const inputText = ref('');
+const composing = ref(false);
 const inputEl = ref<HTMLInputElement | null>(null);
 const scrollEl = ref<HTMLElement | null>(null);
+const windowEl = ref<HTMLElement | null>(null);
 const history = ref<string[]>([]);
 const historyPtr = ref(-1);
 let seq = 0;
@@ -86,15 +90,24 @@ function runCommand(raw: string) {
 }
 
 function onSubmit() {
+  if (composing.value) return;
   runCommand(inputText.value);
 }
 
-function onInputKeydown(e: KeyboardEvent) {
+function onGlobalKeydown(e: KeyboardEvent) {
+  if (!props.open || isImeComposing(e)) return;
   if (e.key === 'Escape') {
     e.preventDefault();
     emit('close');
-    return;
   }
+}
+
+onMounted(() => window.addEventListener('keydown', onGlobalKeydown));
+onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown));
+
+function onInputKeydown(e: KeyboardEvent) {
+  if (isImeComposing(e)) return;
+  if (e.key === 'Enter' && !isPlainEnter(e)) return;
   if (e.key === 'ArrowUp') {
     if (!history.value.length) return;
     e.preventDefault();
@@ -130,15 +143,13 @@ function clickWorkRow(workId?: string) {
   emit('close');
 }
 
+useOverlayFocus(() => props.open, () => windowEl.value, { focusSelector: '.term-input' });
+
 watch(
   () => props.open,
   (isOpen) => {
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    }
     if (isOpen) {
       nextTick(() => {
-        inputEl.value?.focus();
         if (props.initialCommand) {
           runCommand(props.initialCommand);
         } else {
@@ -161,7 +172,7 @@ watch(
         aria-label="百里极客迷你终端"
         @click.self="emit('close')"
       >
-        <div class="term-window">
+        <div ref="windowEl" tabindex="-1" class="term-window">
           <!-- Window Title Bar -->
           <div class="term-bar">
             <div class="term-dots" aria-hidden="true">
@@ -206,6 +217,8 @@ watch(
               autocapitalize="off"
               spellcheck="false"
               @keydown="onInputKeydown"
+              @compositionstart="composing = true"
+              @compositionend="composing = false"
             />
             <button type="submit" class="run-btn">RUN ↵</button>
           </form>
@@ -235,12 +248,19 @@ watch(
   inset: 0;
   z-index: 140;
   background: var(--backdrop);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .term-backdrop {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  }
 }
 
 .term-window {
@@ -408,7 +428,12 @@ watch(
   min-width: 0;
   font-size: 0.82rem;
   color: #ffffff;
-  outline: none;
+  border-radius: 4px;
+}
+
+.term-input:focus-visible {
+  outline: 2px solid #ff541f;
+  outline-offset: 3px;
 }
 
 .term-input::placeholder {
