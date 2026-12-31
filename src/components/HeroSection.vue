@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import type { GithubTelemetryState, SiteConfig } from '@/types/portfolio';
+import { SHOW_STARS } from '@/data/portfolio';
 
 const props = defineProps<{
   site: SiteConfig;
@@ -102,7 +103,7 @@ function runCurrentHint() {
           <div class="plate-clock">{{ site.location }} · {{ clockText || '00:00:00' }}</div>
         </div>
 
-        <div class="readout-grid">
+        <div class="readout-grid" :class="{ 'is-compact': !SHOW_STARS }">
           <div class="readout-cell">
             <span class="readout-label">WORKS ARCHIVED</span>
             <span class="readout-value">{{ String(worksCount).padStart(2, '0') }}</span>
@@ -121,7 +122,7 @@ function runCurrentHint() {
             <span class="readout-value">{{ telemetry.publicRepos }}</span>
             <span class="readout-sub">公开代码仓库</span>
           </div>
-          <div class="readout-cell">
+          <div v-if="SHOW_STARS" class="readout-cell">
             <span class="readout-label">
               GITHUB STARS
               <em v-if="telemetry.status === 'live'" class="live-tag">LIVE</em>
@@ -387,6 +388,10 @@ function runCurrentHint() {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.65rem;
+}
+
+.readout-grid.is-compact {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
 
 .readout-cell {

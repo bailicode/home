@@ -3,6 +3,9 @@ import type { CategoryMeta, PortfolioData, WorkCategory, WorkItem } from '@/type
 
 export const portfolio = rawPortfolio as PortfolioData;
 
+/** 全站项目 Stars 展示开关（works.yaml site.showStars）；默认展示，显式 false 时隐藏 */
+export const SHOW_STARS: boolean = portfolio.site.showStars !== false;
+
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'all', label: '全部作品', shortLabel: '全部', code: 'ALL' },
   { id: 'cloud-native', label: '云原生 & DevOps', shortLabel: '云原生', code: 'K8S' },

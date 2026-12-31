@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { GithubRepoStats, WorkCategory, WorkItem } from '@/types/portfolio';
-import { CATEGORIES, CATEGORY_MAP, getWorkIndexLabel } from '@/data/portfolio';
+import { CATEGORIES, CATEGORY_MAP, SHOW_STARS, getWorkIndexLabel } from '@/data/portfolio';
 import { handleTablistKeydown } from '@/utils/tablist';
 import { isImeComposing, isPlainEnter } from '@/utils/ime';
 import BlueprintCover from './BlueprintCover.vue';
@@ -207,7 +207,7 @@ defineExpose({ focusSearch });
           <div class="card-body">
             <div class="card-top-meta">
               <span class="card-cat">{{ CATEGORY_MAP[work.category].code }} · {{ work.badge }}</span>
-              <span v-if="getRepoStats(work.githubRepo)" class="card-stars">
+              <span v-if="SHOW_STARS && getRepoStats(work.githubRepo)" class="card-stars">
                 ★ {{ getRepoStats(work.githubRepo)?.stars }}
               </span>
             </div>
@@ -303,7 +303,7 @@ defineExpose({ focusSearch });
                   <span>LIVE</span>
                 </span>
                 <span v-else class="table-oss">{{ work.badge }}</span>
-                <span v-if="getRepoStats(work.githubRepo)" class="table-stars">
+                <span v-if="SHOW_STARS && getRepoStats(work.githubRepo)" class="table-stars">
                   ★ {{ getRepoStats(work.githubRepo)?.stars }}
                 </span>
               </td>

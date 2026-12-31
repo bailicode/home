@@ -52,6 +52,12 @@ for (const { rel, text } of files) {
   if (/-backdrop\s*\{[^}]*backdrop-filter:\s*blur\(/s.test(text)) {
     check(/@supports\s*\(backdrop-filter/.test(text), `${rel} 全屏遮罩 blur 缺少 @supports 降级`);
   }
+
+  // 5. 全站项目 Stars 展示必须受 SHOW_STARS 开关约束（works.yaml site.showStars）
+  //    例外：widgets/ 下的自包含微缩演示面板用的是独立示例数据，不受全站遥测开关控制
+  if (!rel.startsWith('src/components/widgets/') && /★\s*\{\{/.test(text)) {
+    check(/SHOW_STARS/.test(text), `${rel} 渲染项目 Stars 但未受 SHOW_STARS 开关约束（见 src/data/portfolio.ts）`);
+  }
 }
 
 if (errors.length) {

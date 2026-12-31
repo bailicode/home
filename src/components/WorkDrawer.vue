@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { GithubRepoStats, WorkItem } from '@/types/portfolio';
-import { CATEGORY_MAP, getWorkIndexLabel } from '@/data/portfolio';
+import { CATEGORY_MAP, SHOW_STARS, getWorkIndexLabel } from '@/data/portfolio';
 import { useOverlayFocus } from '@/composables/useOverlayFocus';
 import { isImeComposing } from '@/utils/ime';
 import BlueprintCover from './BlueprintCover.vue';
@@ -18,7 +18,7 @@ const emit = defineEmits<{
 }>();
 
 const copied = ref(false);
-const showScreenshot = ref(false);
+const showScreenshot = ref(true);
 const screenshotFailed = ref(false);
 const sheetEl = ref<HTMLElement | null>(null);
 let copyTimer: ReturnType<typeof setTimeout> | undefined;
@@ -42,9 +42,19 @@ const nextWork = computed(() => {
 
 const repoStats = computed(() => props.getRepoStats(props.work?.githubRepo));
 const shareUrl = computed(() => props.work?.url || props.work?.github || '');
-const hasScreenshot = computed(() =>
-  Boolean(props.work?.screenshot && props.work.screenshot.trim().length > 0 && !screenshotFailed.value),
-);
+const screenshotSrc = computed(() => {
+  const work = props.work;
+  if (!work) return '';
+  const i18n = work.screenshotI18n;
+  if (i18n) {
+    const raw = (document.documentElement.lang || navigator.language || '').toLowerCase();
+    const base = raw.split('-')[0];
+    if (base && i18n[base]) return i18n[base];
+    if (raw && i18n[raw]) return i18n[raw];
+  }
+  return work.screenshot?.trim() || '';
+});
+const hasScreenshot = computed(() => Boolean(screenshotSrc.value && !screenshotFailed.value));
 
 function onScreenshotError() {
   screenshotFailed.value = true;
@@ -57,7 +67,7 @@ watch(
   () => props.work,
   () => {
     copied.value = false;
-    showScreenshot.value = false;
+    showScreenshot.value = true;
     screenshotFailed.value = false;
   },
 );
@@ -129,7 +139,7 @@ onBeforeUnmount(() => {
             <div class="drawer-cover">
               <img
                 v-if="showScreenshot && hasScreenshot"
-                :src="work.screenshot"
+                :src="screenshotSrc"
                 :alt="`${work.name} 实机截图`"
                 class="drawer-shot-img"
                 @error="onScreenshotError"
@@ -167,7 +177,7 @@ onBeforeUnmount(() => {
               </div>
 
               <div v-if="repoStats" class="repo-telemetry">
-                <span>★ {{ repoStats.stars }} Stars</span>
+                <span v-if="SHOW_STARS">★ {{ repoStats.stars }} Stars</span>
                 <span>⑂ {{ repoStats.forks }} Forks</span>
                 <span v-if="repoStats.language">◆ {{ repoStats.language }}</span>
               </div>

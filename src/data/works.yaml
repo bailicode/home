@@ -4,7 +4,7 @@ site:
   handle: bailicode
   role: Cloud-Native & Go Engineer · Indie Maker
   headline: 用工程的确定性，打磨有趣且趁手的工具
-  subheadline: 聚焦 Kubernetes、Go 与 Linux 底层工程，同时也热衷于打造 5MB 级原生桌面软件、离线优先的效率应用与高审美开源项目。
+  subheadline: 深耕 Kubernetes、Go 与 Linux 底层工程，也热衷于打造本地优先的原生桌面工作台、数 MB 级的离线快传工具、AI 编程技能套件与高审美开源项目。
   motto: 吾尝终日不食，终夜不寝，以思，无益，不如学也
   mottoSource: 荀子 · 劝学
   github: https://github.com/bailicode
@@ -14,6 +14,8 @@ site:
   homepage: https://bailicode.com/
   issues: https://github.com/bailicode/open/issues
   location: CN · UTC+8
+  # 项目 Stars 展示开关：false = 全站隐藏星数（精选台 / 归档卡片与表格 / 详情抽屉 / 首屏与规格页汇总）
+  showStars: false
   baidu_tongji: 01e4284828c585344d63251a09c8653c
   terminalHints:
     - k1s get pods
@@ -86,7 +88,7 @@ site:
 
 works:
   - id: baili-desk
-    name: 百里工作台 (BailiDesk)
+    name: 百里工作台(BailiDesk)
     shortName: 百里工作台
     category: desktop
     featured: true
@@ -121,8 +123,8 @@ works:
       - 效率
 
   - id: lan-beam
-    name: LanBeam 局域网快传
-    shortName: LanBeam 局域网快传
+    name: 局域网快传(LanBeam)
+    shortName: 局域网快传(LanBeam)
     category: desktop
     featured: true
     widget: lan-beam
@@ -137,7 +139,12 @@ works:
       - 真·便携与托盘释放 — 复用系统 WebView2，关窗缩回托盘销毁子进程，支持便携目录模式与 10 分钟空闲自动暂停共享
     notes: 遵循 MIT 开源协议，已发布 v0.1.0-pre.1 预发布版，提供 Windows / macOS / Linux（x64 & arm64）共 14 个安装包与便携包。
     cover: ./covers/lan-beam.svg
-    screenshot: https://cdn.jsdelivr.net/gh/bailicode/lan-beam@main/assets/readme/showcase.png
+    screenshot: ./covers/lan-beam-zh.png
+    screenshotI18n:
+      zh: ./covers/lan-beam-zh.png
+      en: ./covers/lan-beam-en.png
+      ja: ./covers/lan-beam-jp.png
+    url: https://lanbeam.bailicode.com/
     github: https://github.com/bailicode/lan-beam
     githubRepo: bailicode/lan-beam
     download: https://github.com/bailicode/lan-beam/releases
@@ -153,7 +160,7 @@ works:
       - Go
 
   - id: bailicode-skill
-    name: baili-skills 百里开发技能套件
+    name: 百里开发技能套件(baili-skills)
     shortName: baili-skills
     category: cloud-native
     featured: true
@@ -171,6 +178,10 @@ works:
     notes: 所有技能均通过自动化规范门禁校验（每份 SKILL.md <= 100 行、零断链）；支持 npx 与内置 CLI 两种安装方式。
     cover: ./covers/bailicode-skill.svg
     screenshot: ./covers/bailicode-skill.jpg
+    screenshotI18n:
+      zh: ./covers/bailicode-skill.jpg
+      en: ./covers/bailicode-skill-en.jpg
+      ja: ./covers/bailicode-skill-ja.jpg
     url: https://bailicode.github.io/baili-skills/
     github: https://github.com/bailicode/baili-skills
     githubRepo: bailicode/baili-skills
@@ -186,8 +197,8 @@ works:
       - CLI
 
   - id: hub
-    name: 百里觅码 · 开源仓库全览 (Hub)
-    shortName: 开源仓库全览 Hub
+    name: 百里觅码·开源仓库全览(Hub)
+    shortName: 开源仓库全览(Hub)
     category: web-tools
     featured: true
     widget: hub
@@ -202,7 +213,7 @@ works:
       - 纯静态零限流 — 离线静态快照托管 + 每周自动化刷新 Star 数，访问极速稳定
     notes: 遵循 GPL-3.0 开源协议，双端托管于 hub.bailicode.com 与 GitHub Pages。
     cover: ./covers/hub.svg
-    screenshot: https://cdn.jsdelivr.net/gh/bailicode/hub@main/assets/readme/preview-dark.png
+    screenshot: ./covers/hub.png
     url: https://hub.bailicode.com/
     github: https://github.com/bailicode/hub
     githubRepo: bailicode/hub
@@ -283,7 +294,7 @@ works:
     notes: 在线版本接入了有道发音，支持美式英语与英式英语即时切换。
     cover: ./covers/lexiloop.svg
     screenshot: https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260605101209.png
-    url: https://lexiloop.bailicode.com/
+    url: https://yezihack.github.io/lexiloop/
     github: https://github.com/yezihack/lexiloop
     githubRepo: yezihack/lexiloop
     download: https://github.com/yezihack/lexiloop/releases
@@ -456,6 +467,7 @@ works:
       - 云端 + 离线双存档 — Cloudflare Pages 完整版支持 D1 云端存档，GitHub Pages 纯静态版支持本地存档离线游玩
     notes: Vue 3 仅用于 UI 覆盖层且为唯一运行时依赖；所有体素贴图纯程序化生成，打开浏览器即可直接游玩。
     cover: ./covers/voxel-craft.svg
+    screenshot: ./covers/voxel-craft.webp
     url: https://voxel-craft-516.pages.dev/
     github: https://github.com/bailicode/voxel-craft
     githubRepo: bailicode/voxel-craft

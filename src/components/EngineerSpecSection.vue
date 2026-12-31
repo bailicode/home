@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { GithubTelemetryState, SiteConfig } from '@/types/portfolio';
+import { SHOW_STARS } from '@/data/portfolio';
 
 defineProps<{
   site: SiteConfig;
@@ -49,12 +50,12 @@ const LANG_COLORS = ['var(--accent)', 'var(--info)', 'var(--live)', 'var(--warn)
             </span>
           </div>
 
-          <div class="oss-metrics">
+          <div class="oss-metrics" :class="{ 'is-compact': !SHOW_STARS }">
             <div class="oss-metric">
               <span class="oss-num">{{ telemetry.publicRepos }}</span>
               <span class="oss-lbl">Public Repos</span>
             </div>
-            <div class="oss-metric">
+            <div v-if="SHOW_STARS" class="oss-metric">
               <span class="oss-num">{{ telemetry.totalStars }}</span>
               <span class="oss-lbl">Total Stars</span>
             </div>
@@ -243,6 +244,10 @@ const LANG_COLORS = ['var(--accent)', 'var(--info)', 'var(--live)', 'var(--warn)
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.6rem;
+}
+
+.oss-metrics.is-compact {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .oss-metric {

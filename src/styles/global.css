@@ -373,7 +373,7 @@ section[id] {
   .card-arrow,
   .clear-btn,
   .detail-link,
-  .mini-link,
+  .icon-link,
   .table-detail-btn,
   .table-open,
   .pager-btn,
@@ -402,6 +402,7 @@ section[id] {
   }
 
   .icon-btn,
+  .icon-link,
   .card-detail-btn,
   .card-arrow,
   .close-btn,

@@ -55,6 +55,8 @@ export interface SiteConfig {
   issues: string;
   location: string;
   baidu_tongji?: string;
+  /** 是否展示项目 GitHub Stars 数值；显式 false 时全站隐藏（默认展示） */
+  showStars?: boolean;
   terminalHints: string[];
   capabilities: SiteCapability[];
   about: SiteAbout;
@@ -74,6 +76,8 @@ export interface WorkItem {
   notes?: string;
   cover?: string;
   screenshot?: string;
+  /** 按语言区分的实机截图（zh / en / ja ...），未命中时回退 screenshot */
+  screenshotI18n?: Record<string, string>;
   url?: string;
   github?: string;
   githubRepo?: string;
